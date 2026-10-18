@@ -1,0 +1,96 @@
+---
+title: The Double Pendulum
+summary: A two-degree-of-freedom system whose equations are simple to derive and chaotic to solve.
+tags: [chaos, dynamics, simulation]
+status: stable
+order: 20
+updated: 2026-10-18
+related:
+  - mechanics/lagrangian-mechanics
+  - numerics/integrators
+---
+
+import DoublePendulumSim from '../../../components/viz/DoublePendulumSim';
+
+Two rods, two angles, and one of the cleanest demonstrations of deterministic chaos.
+
+<DoublePendulumSim client:visible />
+
+## Setup
+
+Let $\theta_1, \theta_2$ be the angles of each rod from the vertical, with masses
+$m_1, m_2$ and lengths $\ell_1, \ell_2$. The bob positions are
+
+$$
+\begin{aligned}
+  x_1 &= \ell_1 \sin\theta_1 & y_1 &= -\ell_1 \cos\theta_1 \\
+  x_2 &= x_1 + \ell_2 \sin\theta_2 & y_2 &= y_1 - \ell_2 \cos\theta_2
+\end{aligned}
+$$
+
+## Lagrangian
+
+Following [the Euler–Lagrange recipe](/notes/mechanics/lagrangian-mechanics/):
+
+$$
+\begin{aligned}
+  T &= \tfrac{1}{2}(m_1+m_2)\ell_1^2\dot{\theta}_1^2
+     + \tfrac{1}{2}m_2\ell_2^2\dot{\theta}_2^2
+     + m_2\ell_1\ell_2\dot{\theta}_1\dot{\theta}_2\cos(\theta_1-\theta_2) \\
+  V &= -(m_1+m_2)g\ell_1\cos\theta_1 - m_2 g \ell_2 \cos\theta_2
+\end{aligned}
+$$
+
+## Equations of motion
+
+Applying Euler–Lagrange and solving the resulting linear system for the two angular
+accelerations gives, with $\Delta \defeq \theta_1 - \theta_2$ and $M \defeq m_1 + m_2$:
+
+$$
+\ddot{\theta}_1 =
+\frac{-g(2m_1+m_2)\sin\theta_1 - m_2 g \sin(\theta_1 - 2\theta_2)
+      - 2\sin\Delta\, m_2\paren{\dot{\theta}_2^2 \ell_2 + \dot{\theta}_1^2 \ell_1 \cos\Delta}}
+     {\ell_1\paren{2m_1 + m_2 - m_2\cos 2\Delta}}
+$$
+
+$$
+\ddot{\theta}_2 =
+\frac{2\sin\Delta\paren{\dot{\theta}_1^2 \ell_1 M + gM\cos\theta_1
+      + \dot{\theta}_2^2 \ell_2 m_2 \cos\Delta}}
+     {\ell_2\paren{2m_1 + m_2 - m_2\cos 2\Delta}}
+$$
+
+Both accelerations depend on **both** angular velocities, so the system is not separable
+into a sum of kinetic and potential parts of the usual $T(p) + V(q)$ form. Velocity Verlet
+therefore does not apply here, and the simulation above uses RK4 at a fixed internal step
+of $5 \times 10^{-4}\unit{s}$ — see [integrators](/notes/numerics/integrators/).
+
+> Getting these signs right is harder than it looks. My first implementation looked
+> plausible and animated smoothly, but silently violated energy conservation — the error
+> was only caught by a unit test asserting $\abs{\Delta E} < 10^{-6}$ over a 10 s run.
+> **Always test a conserved quantity, never trust a plausible-looking animation.**
+
+## Sensitivity to initial conditions
+
+The grey twin in the simulation starts from $\theta_1$ displaced by $10^{-4}\unit{rad}$.
+Their separation grows exponentially,
+
+$$
+\delta(t) \approx \delta_0 \ee^{\lambda t}
+$$
+
+with a measured $\lambda \approx 0.77\unit{s^{-1}}$ for release from rest at
+$\theta_1 = \theta_2 = \pi/2$. A perturbation of $10^{-9}$ is amplified to order unity in
+about 25 seconds — roughly $10^{9}$-fold growth.
+
+This is the practical content of chaos: the equations are perfectly deterministic, but
+predicting the state at $t = 30\unit{s}$ to within a radian would require knowing the
+initial angle to better than $10^{-10}\unit{rad}$.
+
+## Open threads
+
+- Poincaré sections at fixed total energy.
+- Estimate $\lambda$ properly via Benettin's renormalization algorithm rather than by
+  eyeballing the separation curve.
+- The flip-time fractal: colour the $(\theta_1, \theta_2)$ plane by the time until the
+  outer rod first goes over the top.

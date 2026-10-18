@@ -1,0 +1,19 @@
+---
+import { render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+
+import NoteLayout from '../../layouts/NoteLayout.astro';
+import { getNotes, type Note } from '../../lib/graph';
+
+export const getStaticPaths = (async () => {
+  const notes = await getNotes();
+  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}) satisfies GetStaticPaths;
+
+const { note } = Astro.props as { note: Note };
+const { Content, headings } = await render(note);
+---
+
+<NoteLayout note={note} headings={headings}>
+  <Content />
+</NoteLayout>

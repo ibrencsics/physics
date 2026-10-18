@@ -1,0 +1,92 @@
+---
+layout: ../layouts/BaseLayout.astro
+title: Math Rendering Check
+description: Smoke test and reference for the KaTeX setup and custom macros.
+---
+
+<main class="prose" style="margin: 0 auto; padding: 3rem 1.25rem;">
+
+# Math Rendering Check
+
+This page is the smoke test for the KaTeX pipeline. If everything below renders as
+typeset mathematics rather than raw backslashes, the setup is correct.
+
+## Inline and display
+
+Inline math such as $e^{i\pi} + 1 = 0$ sits in the flow of a sentence. Display math is
+centred on its own line:
+
+$$
+\int_{-\infty}^{\infty} e^{-x^2} \,\dd x = \sqrt{\pi}
+$$
+
+## Multi-line derivations
+
+$$
+\begin{aligned}
+  \Lag &= \tfrac{1}{2} m \dot{q}^2 - V(q) \\
+  \pdv{\Lag}{q} - \dv{}{t}\!\paren{\pdv{\Lag}{\dot{q}}} &= 0 \\
+  -\dv{V}{q} - m\ddot{q} &= 0
+\end{aligned}
+$$
+
+## Macro reference
+
+| Macro | Input | Output |
+| --- | --- | --- |
+| `\dd` | `\dd x` | $\dd x$ |
+| `\dv` | `\dv{f}{x}` | $\dv{f}{x}$ |
+| `\pdv` | `\pdv{\psi}{t}` | $\pdv{\psi}{t}$ |
+| `\grad` | `\grad \phi` | $\grad \phi$ |
+| `\divg` | `\divg \vb{E}` | $\divg \vb{E}$ |
+| `\curl` | `\curl \vb{B}` | $\curl \vb{B}$ |
+| `\lap` | `\lap \phi` | $\lap \phi$ |
+| `\vb` | `\vb{v}` | $\vb{v}$ |
+| `\vu` | `\vu{n}` | $\vu{n}$ |
+| `\ket` | `\ket{\psi}` | $\ket{\psi}$ |
+| `\bra` | `\bra{\phi}` | $\bra{\phi}$ |
+| `\braket` | `\braket{\phi}{\psi}` | $\braket{\phi}{\psi}$ |
+| `\comm` | `\comm{\op{x}}{\op{p}}` | $\comm{\op{x}}{\op{p}}$ |
+| `\expval` | `\expval{E}` | $\expval{E}$ |
+| `\abs` | `\abs{z}` | $\abs{z}$ |
+| `\norm` | `\norm{\vb{x}}` | $\norm{\vb{x}}$ |
+| `\order` | `\order{h^4}` | $\order{h^4}$ |
+| `\unit` | `9.81 \unit{m/s^2}` | $9.81 \unit{m/s^2}$ |
+| `\R` `\C` `\Z` | `\R, \C, \Z` | $\R, \C, \Z$ |
+| `\T` | `A\T` | $A\T$ |
+| `\defeq` | `a \defeq b` | $a \defeq b$ |
+
+## Worked examples
+
+Maxwell's equations in differential form:
+
+$$
+\begin{aligned}
+  \divg \vb{E} &= \frac{\rho}{\varepsilon_0}
+  & \curl \vb{E} &= -\pdv{\vb{B}}{t} \\
+  \divg \vb{B} &= 0
+  & \curl \vb{B} &= \mu_0 \vb{J} + \mu_0 \varepsilon_0 \pdv{\vb{E}}{t}
+\end{aligned}
+$$
+
+The canonical commutator and the time-dependent Schrödinger equation:
+
+$$
+\comm{\op{x}}{\op{p}} = \ii\hbar,
+\qquad
+\ii\hbar \pdv{}{t}\ket{\psi(t)} = \op{H}\ket{\psi(t)}
+$$
+
+A long equation, to confirm that overflow scrolls rather than breaking the layout:
+
+$$
+\dv{}{t}\begin{pmatrix} \theta_1 \\ \theta_2 \\ p_1 \\ p_2 \end{pmatrix}
+= \begin{pmatrix}
+\dfrac{\ell_2 p_1 - \ell_1 p_2 \cos(\theta_1-\theta_2)}{\ell_1^2 \ell_2 \left[m_1 + m_2 \sin^2(\theta_1-\theta_2)\right]} \\[1.1em]
+\dfrac{\ell_1 (m_1+m_2) p_2 - \ell_2 m_2 p_1 \cos(\theta_1-\theta_2)}{\ell_1 \ell_2^2 m_2 \left[m_1 + m_2 \sin^2(\theta_1-\theta_2)\right]} \\[1.1em]
+-(m_1+m_2) g \ell_1 \sin\theta_1 - C_1 + C_2 \\[0.4em]
+-m_2 g \ell_2 \sin\theta_2 + C_1 - C_2
+\end{pmatrix}
+$$
+
+</main>

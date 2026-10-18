@@ -1,0 +1,96 @@
+---
+title: Fourier Series and the Gibbs Phenomenon
+summary: Decomposing periodic functions into harmonics, and the overshoot that never goes away.
+tags: [transforms, series, convergence]
+status: stable
+order: 20
+updated: 2026-10-18
+related:
+  - electromagnetism/electrostatic-field
+---
+
+import FourierSeries from '../../../components/viz/FourierSeries';
+
+Any reasonable periodic function can be written as a sum of sines and cosines. The
+interesting part is *how* the sum converges — and where it refuses to.
+
+<FourierSeries client:visible />
+
+## The series
+
+For a function of period $2\pi$:
+
+$$
+f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\paren{a_n \cos nx + b_n \sin nx}
+$$
+
+with coefficients obtained by projecting onto each harmonic:
+
+$$
+a_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos nx \dd x,
+\qquad
+b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin nx \dd x
+$$
+
+These formulas are just inner products. The functions $\{1, \cos nx, \sin nx\}$ are
+orthogonal on $[-\pi, \pi]$:
+
+$$
+\int_{-\pi}^{\pi} \sin mx \sin nx \dd x = \pi\delta_{mn}
+$$
+
+so extracting $b_n$ is the same operation as reading off a component of a vector in an
+orthogonal basis — with the integral playing the role of the dot product.
+
+## Worked example: the square wave
+
+For $f(x) = \sgn(\sin x)$, which is odd, every $a_n$ vanishes and
+
+$$
+b_n = \frac{2}{\pi}\int_0^{\pi} \sin nx \dd x
+    = \frac{2}{n\pi}\brack{1 - \cos n\pi}
+    = \begin{cases} \dfrac{4}{n\pi} & n \text{ odd} \\[0.6em] 0 & n \text{ even}\end{cases}
+$$
+
+giving
+
+$$
+\sgn(\sin x) = \frac{4}{\pi}\sum_{k=0}^{\infty} \frac{\sin\brack{(2k+1)x}}{2k+1}
+$$
+
+## Decay rates and smoothness
+
+How fast the coefficients decay is determined by how smooth the function is:
+
+| Function | Continuity | $b_n$ decay |
+| --- | --- | --- |
+| Square wave | jump discontinuity | $\order{1/n}$ |
+| Sawtooth | jump discontinuity | $\order{1/n}$ |
+| Triangle | continuous, kinked derivative | $\order{1/n^2}$ |
+| Smooth ($C^\infty$) | all derivatives continuous | faster than any power |
+
+Each additional derivative that survives buys another factor of $1/n$. This is why the
+triangle wave in the figure above looks converged after five harmonics while the square
+wave still visibly ripples after forty.
+
+## The Gibbs phenomenon
+
+Near a jump the partial sums overshoot, and — this is the surprising part — **the overshoot
+does not shrink as you add terms.** It converges to
+
+$$
+\frac{1}{\pi}\int_0^{\pi}\frac{\sin t}{t}\dd t \approx 1.08949
+$$
+
+times half the jump, an excess of about $8.95\%$. Adding harmonics makes the overshoot
+*narrower*, not *shorter*; it migrates toward the discontinuity but never flattens.
+
+So the series converges pointwise at every point where $f$ is continuous, and converges in
+the $L^2$ sense everywhere, but it does **not** converge uniformly across a jump. The
+distinction between these modes of convergence is exactly what Gibbs makes visible.
+
+## Open threads
+
+- The complex form $f(x) = \sum c_n \ee^{\ii n x}$ and its relation to the DFT.
+- Parseval's theorem as a statement of energy conservation between domains.
+- Convergence acceleration: Fejér (Cesàro) means suppress Gibbs entirely.

@@ -1,0 +1,233 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { getEntries } from 'astro:content';
+
+import BaseLayout from './BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import { getArea } from '../lib/areas';
+import { getBacklinks, noteArea, toRef, type Note } from '../lib/graph';
+
+interface Props {
+  note: Note;
+  headings: MarkdownHeading[];
+}
+
+const { note, headings } = Astro.props;
+const { title, summary, tags, status, updated } = note.data;
+
+const area = getArea(noteArea(note.id));
+const related = (await getEntries(note.data.related)).filter(Boolean).map(toRef);
+const backlinks = (await getBacklinks()).get(note.id) ?? [];
+const incoming = backlinks.filter((link) => !related.some((r) => r.id === link.id));
+
+const updatedLabel = updated.toISOString().slice(0, 10);
+---
+
+<BaseLayout title={title} description={summary}>
+  <div class="shell">
+    <aside class="rail rail-left"><Sidebar currentId={note.id} /></aside>
+
+    <main class="content">
+      <article class="prose" data-pagefind-body>
+        <header class="note-header">
+          <p class="eyebrow" style={`--area-accent: ${area.accent}`}>{area.label}</p>
+          <h1>{title}</h1>
+          <p class="summary" data-pagefind-meta="summary">{summary}</p>
+          <p class="meta">
+            <span class="status" data-status={status}>{status}</span>
+            <span>Updated <time datetime={updatedLabel}>{updatedLabel}</time></span>
+            {
+              tags.map((tag) => (
+                <a class="tag" href={`/tags/${tag}/`}>
+                  #{tag}
+                </a>
+              ))
+            }
+          </p>
+        </header>
+
+        <slot />
+
+        {
+          (related.length > 0 || incoming.length > 0) && (
+            <footer class="links" data-pagefind-ignore>
+              {related.length > 0 && (
+                <section>
+                  <h2>Related</h2>
+                  <ul>
+                    {related.map((link) => (
+                      <li>
+                        <a href={link.href}>{link.title}</a>
+                        <span>{link.summary}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {incoming.length > 0 && (
+                <section>
+                  <h2>Linked from</h2>
+                  <ul>
+                    {incoming.map((link) => (
+                      <li>
+                        <a href={link.href}>{link.title}</a>
+                        <span>{link.summary}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </footer>
+          )
+        }
+      </article>
+    </main>
+
+    <aside class="rail rail-right"><TableOfContents headings={headings} /></aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .shell {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--toc-w);
+    align-items: start;
+    max-width: 100rem;
+    margin: 0 auto;
+  }
+
+  .rail {
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+
+  .rail-left {
+    border-right: 1px solid var(--border);
+  }
+
+  .content {
+    padding: 3rem 3rem 6rem;
+    min-width: 0;
+  }
+
+  .note-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .eyebrow {
+    margin: 0 0 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--area-accent);
+  }
+
+  .note-header h1 {
+    margin: 0;
+  }
+
+  .summary {
+    color: var(--text-muted);
+    font-size: 1.08rem;
+    margin: 0.5rem 0 0;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.9rem;
+    align-items: center;
+    margin: 1rem 0 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .status {
+    padding: 0.08em 0.5em;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.68rem;
+    font-weight: 650;
+  }
+
+  .status[data-status='stable'] {
+    color: #059669;
+    border-color: currentColor;
+  }
+  .status[data-status='draft'] {
+    color: #d97706;
+    border-color: currentColor;
+  }
+
+  .tag {
+    text-decoration: none;
+  }
+  .tag:hover {
+    text-decoration: underline;
+  }
+
+  .links {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    display: grid;
+    gap: 2rem;
+  }
+
+  .links h2 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted);
+    border: 0;
+    margin: 0 0 0.6rem;
+    padding: 0;
+  }
+
+  .links ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .links li {
+    display: grid;
+  }
+
+  .links li span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 1200px) {
+    .shell {
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    }
+    .rail-right {
+      display: none;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .shell {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .rail-left {
+      position: static;
+      max-height: none;
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .content {
+      padding: 2rem 1.25rem 4rem;
+    }
+  }
+</style>

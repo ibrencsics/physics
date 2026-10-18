@@ -1,0 +1,83 @@
+{
+  "New note": {
+    "scope": "markdown,mdx",
+    "prefix": "note",
+    "body": [
+      "---",
+      "title: ${1:Title}",
+      "summary: ${2:One sentence shown in listings and search results.}",
+      "tags: [${3:tag}]",
+      "status: ${4|seed,draft,stable|}",
+      "order: ${5:100}",
+      "updated: ${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}",
+      "related:",
+      "  - ${6:area/other-note}",
+      "---",
+      "",
+      "$0"
+    ],
+    "description": "Frontmatter for a new note"
+  },
+  "Display equation": {
+    "scope": "markdown,mdx",
+    "prefix": "eq",
+    "body": ["$$", "${1:equation}", "$$", "", "$0"],
+    "description": "Display math block"
+  },
+  "Aligned derivation": {
+    "scope": "markdown,mdx",
+    "prefix": "align",
+    "body": [
+      "$$",
+      "\\begin{aligned}",
+      "  ${1:lhs} &= ${2:rhs} \\\\\\\\",
+      "  ${3:lhs} &= ${4:rhs}",
+      "\\end{aligned}",
+      "$$",
+      "",
+      "$0"
+    ],
+    "description": "Multi-line aligned derivation"
+  },
+  "Cases": {
+    "scope": "markdown,mdx",
+    "prefix": "cases",
+    "body": [
+      "$$",
+      "${1:f(x)} = \\begin{cases}",
+      "  ${2:a} & ${3:condition} \\\\\\\\",
+      "  ${4:b} & \\text{otherwise}",
+      "\\end{cases}",
+      "$$",
+      "",
+      "$0"
+    ],
+    "description": "Piecewise definition"
+  },
+  "Matrix": {
+    "scope": "markdown,mdx",
+    "prefix": "mat",
+    "body": [
+      "$$",
+      "\\begin{pmatrix}",
+      "  ${1:a} & ${2:b} \\\\\\\\",
+      "  ${3:c} & ${4:d}",
+      "\\end{pmatrix}",
+      "$$",
+      "",
+      "$0"
+    ],
+    "description": "Matrix in parentheses"
+  },
+  "Import visualization": {
+    "scope": "mdx",
+    "prefix": "viz",
+    "body": [
+      "import ${1:Component} from '../../../components/viz/${1:Component}';",
+      "",
+      "<${1:Component} client:visible />",
+      "$0"
+    ],
+    "description": "Import and mount a visualization component"
+  }
+}

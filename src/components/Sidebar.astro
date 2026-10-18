@@ -1,0 +1,112 @@
+---
+import { getNavTree, noteHref } from '../lib/graph';
+
+interface Props {
+  currentId?: string;
+}
+
+const { currentId } = Astro.props;
+const tree = await getNavTree();
+---
+
+<nav class="sidebar" aria-label="Notes">
+  <a class="brand" href="/">Physics &amp; Mathematics</a>
+  <a class="search-link" href="/search/">Search…</a>
+  {
+    tree.map(({ area, notes }) => (
+      <section class="group">
+        <h2 style={`--area-accent: ${area.accent}`}>{area.label}</h2>
+        <ul>
+          {notes.map((note) => (
+            <li>
+              <a
+                href={noteHref(note.id)}
+                aria-current={note.id === currentId ? 'page' : undefined}
+                data-status={note.data.status}
+              >
+                {note.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</nav>
+
+<style>
+  .sidebar {
+    font-size: 0.9rem;
+    padding: 1.5rem 1rem 4rem;
+  }
+
+  .brand {
+    display: block;
+    font-weight: 650;
+    color: var(--text);
+    text-decoration: none;
+    margin-bottom: 1.5rem;
+  }
+
+  .search-link {
+    display: block;
+    margin-bottom: 1.5rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+  }
+
+  .search-link:hover {
+    background: var(--bg-inset);
+    color: var(--text);
+  }
+
+  .group {
+    margin-bottom: 1.5rem;
+  }
+
+  .group h2 {
+    font-size: 0.72rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted);
+    margin: 0 0 0.4rem;
+    padding-left: 0.55rem;
+    border-left: 3px solid var(--area-accent);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li a {
+    display: block;
+    padding: 0.22rem 0.55rem;
+    border-radius: 5px;
+    color: var(--text-muted);
+    text-decoration: none;
+    line-height: 1.4;
+  }
+
+  li a:hover {
+    background: var(--bg-inset);
+    color: var(--text);
+  }
+
+  li a[aria-current='page'] {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Seed notes are stubs — dim them so the sidebar reads as a map of what is actually written. */
+  li a[data-status='seed'] {
+    opacity: 0.6;
+  }
+</style>

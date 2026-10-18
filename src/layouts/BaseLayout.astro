@@ -1,0 +1,28 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import '../styles/viz.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const siteName = 'Physics & Mathematics Notes';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title === siteName ? title : `${title} · ${siteName}`}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

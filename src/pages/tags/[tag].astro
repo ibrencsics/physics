@@ -1,0 +1,85 @@
+---
+import type { GetStaticPaths } from 'astro';
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getArea } from '../../lib/areas';
+import { getTagIndex, noteArea, noteHref, type Note } from '../../lib/graph';
+
+export const getStaticPaths = (async () => {
+  const index = await getTagIndex();
+  return [...index.entries()].map(([tag, notes]) => ({ params: { tag }, props: { tag, notes } }));
+}) satisfies GetStaticPaths;
+
+const { tag, notes } = Astro.props as { tag: string; notes: Note[] };
+---
+
+<BaseLayout title={`#${tag}`} description={`Notes tagged #${tag}.`}>
+  <main class="tag-page">
+    <p class="back"><a href="/">← All notes</a></p>
+    <h1>#{tag}</h1>
+    <p class="count">{notes.length} note{notes.length === 1 ? '' : 's'}</p>
+    <ul>
+      {
+        notes.map((note) => {
+          const area = getArea(noteArea(note.id));
+          return (
+            <li>
+              <span class="area" style={`--area-accent: ${area.accent}`}>{area.label}</span>
+              <a href={noteHref(note.id)}>{note.data.title}</a>
+              <span class="summary">{note.data.summary}</span>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </main>
+</BaseLayout>
+
+<style>
+  .tag-page {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 6rem;
+  }
+
+  .back a {
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+
+  h1 {
+    margin: 0.5rem 0 0;
+  }
+
+  .count {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 0.2rem 0 2rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  li {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .area {
+    font-size: 0.7rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--area-accent);
+  }
+
+  .summary {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+</style>

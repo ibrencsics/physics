@@ -1,0 +1,65 @@
+---
+title: Lagrangian Mechanics
+summary: Deriving equations of motion from a scalar action principle instead of force balances.
+tags: [variational-principles, dynamics, foundations]
+status: draft
+order: 10
+updated: 2026-10-18
+related:
+  - mechanics/double-pendulum
+---
+
+Newtonian mechanics asks you to identify every force and resolve it along well-chosen axes.
+Lagrangian mechanics replaces that bookkeeping with a single scalar function and a
+variational principle, which makes constrained and curvilinear problems dramatically easier.
+
+## The Lagrangian
+
+For a system with generalized coordinates $q_i$, define
+
+$$
+\Lag(q, \dot{q}, t) \defeq T - V
+$$
+
+where $T$ is the kinetic and $V$ the potential energy.
+
+## The action principle
+
+The action is the functional
+
+$$
+S[q] = \int_{t_1}^{t_2} \Lag\paren{q(t), \dot{q}(t), t} \dd t
+$$
+
+Hamilton's principle states that the physical trajectory is a **stationary point** of $S$
+among all paths with fixed endpoints, i.e. $\delta S = 0$.
+
+## Euler–Lagrange equations
+
+Requiring stationarity yields one second-order equation per coordinate:
+
+$$
+\dv{}{t}\!\paren{\pdv{\Lag}{\dot{q}_i}} - \pdv{\Lag}{q_i} = 0
+$$
+
+### Sanity check: a single particle in 1D
+
+With $\Lag = \tfrac{1}{2} m \dot{x}^2 - V(x)$:
+
+$$
+\begin{aligned}
+  \pdv{\Lag}{\dot{x}} &= m\dot{x}
+  & \pdv{\Lag}{x} &= -\dv{V}{x} \\
+  \dv{}{t}(m\dot{x}) + \dv{V}{x} &= 0
+  & \Longrightarrow \quad m\ddot{x} &= -\dv{V}{x}
+\end{aligned}
+$$
+
+which is exactly $F = ma$.
+
+## Why it matters here
+
+Constraints are absorbed into the choice of coordinates rather than appearing as unknown
+forces. For a pendulum the coordinate is the angle $\theta$, and the rod tension — which
+Newton's method forces you to solve for — never appears at all. This is what makes the
+[double pendulum](/notes/mechanics/double-pendulum/) tractable to write down.

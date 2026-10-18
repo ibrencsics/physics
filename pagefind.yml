@@ -1,0 +1,8 @@
+site: dist
+
+# KaTeX emits both a visual HTML tree and a MathML annotation holding the raw TeX source.
+# Indexing either produces unreadable excerpts like "\sqrt{2}v_\text{circ}vesc=2vcirc",
+# so equations are skipped and search covers prose only.
+exclude_selectors:
+  - .katex
+  - .viz-figure

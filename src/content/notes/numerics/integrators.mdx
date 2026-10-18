@@ -1,0 +1,115 @@
+---
+title: Choosing an Integrator
+summary: Why the most accurate method is often the wrong one, and what symplectic really buys you.
+tags: [simulation, error-analysis, dynamics]
+status: stable
+order: 10
+updated: 2026-10-18
+related:
+  - mechanics/double-pendulum
+  - mechanics/orbits
+---
+
+import IntegratorComparison from '../../../components/viz/IntegratorComparison';
+
+Every simulation on this site rests on a choice of numerical integrator. The obvious
+instinct — pick the highest-order method available — turns out to be wrong for exactly the
+problems physics cares about most.
+
+<IntegratorComparison client:visible />
+
+## The problem
+
+Given $\dot{y} = f(t, y)$ and $y(t_0) = y_0$, produce $y$ at later times. Every method
+below advances by a fixed step $h$ and differs only in how many times it samples $f$.
+
+## The methods
+
+### Explicit Euler
+
+$$
+y_{n+1} = y_n + h f(t_n, y_n)
+$$
+
+One evaluation, local error $\order{h^2}$, global error $\order{h}$. For an oscillator it
+systematically *gains* energy: the update always steps along the tangent, which for
+circular phase-space motion lands outside the circle, every single step.
+
+### Midpoint (RK2) and Runge–Kutta 4
+
+RK4 samples the slope four times per step:
+
+$$
+\begin{aligned}
+  k_1 &= f(t_n, y_n)
+  & k_2 &= f\!\paren{t_n + \tfrac{h}{2},\, y_n + \tfrac{h}{2}k_1} \\
+  k_3 &= f\!\paren{t_n + \tfrac{h}{2},\, y_n + \tfrac{h}{2}k_2}
+  & k_4 &= f(t_n + h,\, y_n + h k_3)
+\end{aligned}
+$$
+
+$$
+y_{n+1} = y_n + \frac{h}{6}\paren{k_1 + 2k_2 + 2k_3 + k_4}
+$$
+
+Global error $\order{h^4}$ — halving the step cuts the error by sixteen.
+
+### Semi-implicit Euler
+
+For $\ddot{q} = a(q)$, update the velocity first and then use the **new** velocity:
+
+$$
+v_{n+1} = v_n + h\,a(q_n), \qquad q_{n+1} = q_n + h\,v_{n+1}
+$$
+
+One character of difference from explicit Euler, and a completely different long-run
+character.
+
+### Velocity Verlet
+
+$$
+\begin{aligned}
+  q_{n+1} &= q_n + h v_n + \tfrac{1}{2}h^2 a(q_n) \\
+  v_{n+1} &= v_n + \tfrac{1}{2}h\paren{a(q_n) + a(q_{n+1})}
+\end{aligned}
+$$
+
+Second-order, time-reversible, and symplectic.
+
+## What the plot shows
+
+Order of accuracy describes the error after *one* step. It says nothing about what happens
+after a million. The two questions are genuinely independent:
+
+| Method | Order | Symplectic | Long-run energy |
+| --- | --- | --- | --- |
+| Explicit Euler | 1 | no | grows without bound |
+| Midpoint (RK2) | 2 | no | drifts |
+| Runge–Kutta 4 | 4 | no | drifts slowly |
+| Semi-implicit Euler | 1 | yes | **bounded** oscillation |
+| Velocity Verlet | 2 | yes | **bounded** oscillation |
+
+Over a single step RK4 beats semi-implicit Euler by orders of magnitude. Over $10^6$ steps
+semi-implicit Euler is the one still conserving energy.
+
+## Why symplectic methods behave
+
+A symplectic integrator does not solve your Hamiltonian $H$. It exactly solves a nearby
+*shadow* Hamiltonian
+
+$$
+\tilde{H} = H + h^p H_1 + \order{h^{p+1}}
+$$
+
+Since it conserves $\tilde{H}$ exactly, and $\tilde{H}$ stays within $\order{h^p}$ of $H$
+for all time, the error in $H$ can oscillate but cannot accumulate. Non-symplectic methods
+conserve nothing, so their small per-step errors integrate into secular drift.
+
+## Practical rules
+
+1. **Long-running conservative dynamics** (orbits, molecular dynamics, lattice waves) —
+   use Verlet. Energy conservation matters more than per-step accuracy.
+2. **Dissipative or driven systems** — there is nothing to conserve, so use RK4.
+3. **Non-separable systems** such as the [double pendulum](/notes/mechanics/double-pendulum/),
+   where $a$ depends on velocity — Verlet does not apply; use RK4 with a small step.
+4. **Never explicit Euler**, except to demonstrate why not.

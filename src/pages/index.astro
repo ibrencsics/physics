@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getNavTree, getTagIndex, noteHref } from '../lib/graph';
+
+const tree = await getNavTree();
+const tags = await getTagIndex();
+const noteCount = tree.reduce((sum, group) => sum + group.notes.length, 0);
+---
+
+<BaseLayout
+  title="Physics & Mathematics Notes"
+  description="A personal, visual knowledge base for mathematics and physics."
+>
+  <main class="home">
+    <header>
+      <h1>Physics &amp; Mathematics Notes</h1>
+      <p class="lede">
+        A personal knowledge base built around derivations and interactive visualizations.
+        {noteCount} note{noteCount === 1 ? '' : 's'} across {tree.length} area{
+          tree.length === 1 ? '' : 's'
+        }.
+      </p>
+    </header>
+
+    <div class="areas">
+      {
+        tree.map(({ area, notes }) => (
+          <section class="card" style={`--area-accent: ${area.accent}`}>
+            <h2>{area.label}</h2>
+            {area.blurb && <p class="blurb">{area.blurb}</p>}
+            <ul>
+              {notes.map((note) => (
+                <li>
+                  <a href={noteHref(note.id)}>{note.data.title}</a>
+                  <span>{note.data.summary}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+
+    {
+      tags.size > 0 && (
+        <section class="tags">
+          <h2>Tags</h2>
+          <p>
+            {[...tags.entries()].map(([tag, tagged]) => (
+              <a href={`/tags/${tag}/`}>
+                #{tag} <span>{tagged.length}</span>
+              </a>
+            ))}
+          </p>
+        </section>
+      )
+    }
+  </main>
+</BaseLayout>
+
+<style>
+  .home {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 6rem;
+  }
+
+  h1 {
+    font-size: 2.3rem;
+    margin: 0;
+  }
+
+  .lede {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 50ch;
+  }
+
+  .areas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr));
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+
+  .card {
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--area-accent);
+    border-radius: 10px;
+    padding: 1.25rem 1.4rem 1.5rem;
+    background: var(--bg-subtle);
+  }
+
+  .card h2 {
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .blurb {
+    color: var(--text-muted);
+    font-size: 0.87rem;
+    margin: 0.35rem 0 1rem;
+  }
+
+  .card ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .card li {
+    display: grid;
+  }
+
+  .card li span {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+  }
+
+  .tags {
+    margin-top: 3.5rem;
+  }
+
+  .tags h2 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted);
+  }
+
+  .tags p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tags a {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.15rem 0.7rem;
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+
+  .tags a span {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+</style>

@@ -1,0 +1,231 @@
+/* Styles for interactive figures. Loaded globally so React islands do not each ship CSS. */
+
+.viz-figure {
+  margin: 2.5rem 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.viz-figure-title {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.viz-figure-body {
+  display: grid;
+  gap: 0;
+}
+
+.viz-figure-body.has-controls {
+  grid-template-columns: minmax(0, 1fr) 15rem;
+}
+
+.viz-figure-canvas {
+  min-width: 0;
+  padding: 0.75rem;
+}
+
+.viz-figure-controls {
+  border-left: 1px solid var(--border);
+  padding: 0.9rem;
+  background: var(--bg);
+}
+
+.viz-figure figcaption {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.viz-figure figcaption > :first-child {
+  margin-top: 0;
+}
+.viz-figure figcaption > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .viz-figure-body.has-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .viz-figure-controls {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* --- Controls ------------------------------------------------------------- */
+
+.controls-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.controls-actions button {
+  flex: 1;
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.controls-actions button:hover {
+  background: var(--bg-inset);
+}
+
+.controls-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.controls label {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.78rem;
+}
+
+.controls-name {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--text-muted);
+}
+
+.controls-name output {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.controls input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.controls select {
+  font: inherit;
+  font-size: 0.8rem;
+  padding: 0.2rem 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.controls-checkbox {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-muted);
+}
+
+.controls-checkbox input {
+  accent-color: var(--accent);
+}
+
+/* --- Plot2D --------------------------------------------------------------- */
+
+.plot2d {
+  width: 100%;
+}
+
+.plot2d svg {
+  display: block;
+  overflow: visible;
+}
+
+.plot2d-grid line {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.plot2d-rule {
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+  opacity: 0.65;
+}
+
+.plot2d-axis line {
+  stroke: var(--text-muted);
+  stroke-width: 1;
+}
+
+.plot2d-axis text {
+  fill: var(--text-muted);
+  font-size: 10px;
+  font-family: var(--font-mono);
+}
+
+.plot2d-label {
+  fill: var(--text-muted);
+  font-size: 11px;
+}
+
+.plot2d-legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+  margin: 0.4rem 0 0;
+  padding: 0 0 0 0.5rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.plot2d-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.plot2d-legend span {
+  width: 0.7rem;
+  height: 0.18rem;
+  border-radius: 2px;
+}
+
+/* --- Canvas --------------------------------------------------------------- */
+
+.sim-canvas {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+  background: var(--bg);
+  touch-action: none;
+}
+
+.sim-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  margin: 0.5rem 0 0;
+  padding-left: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.viz-fallback {
+  padding: 2rem 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
