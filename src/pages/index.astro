@@ -15,7 +15,7 @@ const noteCount = tree.reduce((sum, group) => sum + group.notes.length, 0);
     <header>
       <h1>Physics &amp; Mathematics Notes</h1>
       <p class="lede">
-        A personal knowledge base built around derivations and interactive visualizations.
+        A personal knowledge base built around derivations and interactive visualizations.{' '}
         {noteCount} note{noteCount === 1 ? '' : 's'} across {tree.length} area{
           tree.length === 1 ? '' : 's'
         }.
