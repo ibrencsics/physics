@@ -1,0 +1,235 @@
+---
+title: Tensors and Index Notation
+summary: Objects that transform correctly under a change of basis, and the index conventions for handling them.
+tags: [tensors, notation]
+status: seed
+order: 10
+updated: 2026-10-18
+---
+
+## Vector and Covectors
+
+### Inverse the summation order
+
+
+Start with the inverse change of basis and substitute the expansion of $\widetilde{e}_j$:
+
+$$
+\begin{aligned}
+e_i
+&= \sum_{j=1}^{n} B_{ji}\,\widetilde{e}_j \\
+&= \sum_{j=1}^{n} B_{ji}\left(\sum_{k=1}^{n} F_{kj}\,e_k\right) \\
+&= \sum_{j=1}^{n}\sum_{k=1}^{n} B_{ji}F_{kj}\,e_k \\
+&= \sum_{k=1}^{n}\sum_{j=1}^{n} F_{kj}B_{ji}\,e_k \\
+&= \sum_{k=1}^{n}\left(\sum_{j=1}^{n} F_{kj}B_{ji}\right)e_k \\
+&= \sum_{k=1}^{n} \delta_{ki}\,e_k \\
+&= e_i.
+\end{aligned}
+$$
+
+Both indices range independently over the finite set $\{1,\ldots,n\}$, so the double sum runs
+over every pair $(j,k)$ exactly once in either order. The factors are scalars, so they commute;
+regrouping by $k$ therefore gives the same sum. The penultimate equality uses $FB=I$, namely
+$\sum_{j=1}^{n} F_{kj}B_{ji}=\delta_{ki}$.
+
+
+
+### Vector and Covector transformation
+
+For two bases related by inverse change-of-basis matrices $F$ and $B$, the basis vectors,
+dual basis, and components transform as follows:
+
+$$
+\begin{aligned}
+\widetilde{e}_j &= \sum_{i=1}^{n} F_{ij}\,e_i,
+&\qquad \widetilde{\epsilon}^{\,i} &= \sum_{j=1}^{n} B_{ij}\,\epsilon^j, \\
+e_j &= \sum_{i=1}^{n} B_{ij}\,\widetilde{e}_i,
+&\qquad \epsilon^i &= \sum_{j=1}^{n} F_{ij}\,\widetilde{\epsilon}^{\,j}.
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\widetilde{v}^{\,i} &= \sum_{j=1}^{n} B_{ij}\,v^j,
+&\qquad \widetilde{\alpha}_j &= \sum_{i=1}^{n} F_{ij}\,\alpha_i, \\
+v^i &= \sum_{j=1}^{n} F_{ij}\,\widetilde{v}^{\,j},
+&\qquad \alpha_j &= \sum_{i=1}^{n} B_{ij}\,\widetilde{\alpha}_i.
+\end{aligned}
+$$
+
+A tensor is not merely "an array of numbers" — it is an object whose components transform
+in a specific way when the basis changes. That transformation rule is the whole definition.
+
+## Linear Maps
+
+Let $L$ be a linear map. In the original basis, write its action as
+
+$$
+L\!\left(e_j\right)
+= \sum_{k=1}^{n} L_j{}^k\,e_k.
+$$
+
+Use the change of basis and its inverse,
+
+$$
+\widetilde{e}_i = \sum_{j=1}^{n} F_i{}^j\,e_j,
+\qquad
+e_k = \sum_{\ell=1}^{n} B_k{}^{\ell}\,\widetilde{e}_{\ell},
+$$
+
+and define the matrix entries of $L$ in the new basis by
+
+$$
+L\!\left(\widetilde{e}_i\right)
+= \sum_{q=1}^{n} \widetilde{L}_i{}^q\,\widetilde{e}_q.
+$$
+
+Applying linearity, substituting both basis transformations, and collecting the coefficients
+of each $\widetilde{e}_{\ell}$ gives
+
+$$
+\begin{aligned}
+\sum_{q=1}^{n} \widetilde{L}_i{}^q\,\widetilde{e}_q
+&= L\!\left(\widetilde{e}_i\right) \\
+&= L\!\left(\sum_{j=1}^{n} F_i{}^j\,e_j\right) \\
+&= \sum_{j=1}^{n} F_i{}^j\,L\!\left(e_j\right) \\
+&= \sum_{j=1}^{n} F_i{}^j\sum_{k=1}^{n} L_j{}^k\,e_k \\
+&= \sum_{j=1}^{n}\sum_{k=1}^{n} F_i{}^j L_j{}^k\,e_k \\
+&= \sum_{j=1}^{n}\sum_{k=1}^{n} F_i{}^j L_j{}^k
+	\left(\sum_{\ell=1}^{n} B_k{}^{\ell}\,\widetilde{e}_{\ell}\right) \\
+&= \sum_{\ell=1}^{n}
+	\left(\sum_{j=1}^{n}\sum_{k=1}^{n} B_k{}^{\ell} L_j{}^k F_i{}^j\right)
+	\widetilde{e}_{\ell}.
+\end{aligned}
+$$
+
+Since the new basis vectors are linearly independent, matching their coefficients yields
+
+$$
+\widetilde{L}_i{}^{\ell}
+= \sum_{j=1}^{n}\sum_{k=1}^{n} B_k{}^{\ell} L_j{}^k F_i{}^j.
+$$
+
+The order of the finite sums can be interchanged because each index ranges independently over
+$\{1,\ldots,n\}$ and the matrix entries are scalars.
+
+### Using Einstein notation
+
+Repeated indices, one upper and one lower, are summed. The basis changes and their inverse
+therefore read
+
+$$
+\widetilde{e}_i = F_i{}^j e_j,
+\qquad
+e_i = B_i{}^j\widetilde{e}_j,
+\qquad
+B_i{}^jF_j{}^k = \delta_i{}^k,
+\qquad
+F_i{}^jB_j{}^k = \delta_i{}^k.
+$$
+
+Starting from the definition of the map in each basis, substitute the basis changes and use
+linearity:
+
+$$
+\begin{aligned}
+\widetilde{L}_i{}^q\,\widetilde{e}_q
+&= L\!\left(\widetilde{e}_i\right) \\
+&= L\!\left(F_i{}^j e_j\right) \\
+&= F_i{}^j L\!\left(e_j\right) \\
+&= F_i{}^j L_j{}^k e_k \\
+&= F_i{}^j L_j{}^k B_k{}^\ell\widetilde{e}_\ell.
+\end{aligned}
+$$
+
+Matching the coefficients of the independent basis vectors gives the forward transformation
+rule:
+
+$$
+\widetilde{L}_i{}^\ell = F_i{}^j L_j{}^k B_k{}^\ell.
+$$
+
+To obtain the inverse rule, multiply by the inverse basis-change matrices and cancel the
+contracted indices with the Kronecker deltas:
+
+$$
+\begin{aligned}
+B_p{}^i\widetilde{L}_i{}^\ell F_\ell{}^q
+&= B_p{}^i F_i{}^j L_j{}^k B_k{}^\ell F_\ell{}^q \\
+&= \delta_p{}^j L_j{}^k \delta_k{}^q \\
+&= L_p{}^q.
+\end{aligned}
+$$
+
+Thus the inverse transformation is
+
+$$
+L_i{}^j = B_i{}^p\widetilde{L}_p{}^q F_q{}^j.
+$$
+
+### Tensor types so far
+
+The transformation law of a tensor is determined by its index type. A contravariant vector
+has type $(1,0)$, a covector has type $(0,1)$, and a linear map has type $(1,1)$:
+
+Contravariant (1,0)-Tensor
+
+$$
+\begin{aligned}
+\widetilde{\epsilon}^{\,i} &= B^i{}_j \epsilon^j,
+&\qquad \epsilon^i &= F^i{}_j\widetilde{\epsilon}^{\,j}, \\
+\widetilde{v}^{\,i} &= B^i{}_j v^j,
+&\qquad v^i &= F^i{}_j\widetilde{v}^{\,j}, \\
+\end{aligned}
+$$
+
+Covariant (0,1)-Tensor
+$$
+\begin{aligned}
+\widetilde{e}_i &= F_i{}^j e_j,
+&\qquad e_i &= B_i{}^j\widetilde{e}_j, \\
+\widetilde{\alpha}_i &= F_i{}^j\alpha_j,
+&\qquad \alpha_i &= B_i{}^j\widetilde{\alpha}_j, \\
+\end{aligned}
+$$
+
+(1,1)-Tensor
+$$
+\begin{aligned}
+\widetilde{L}_i{}^j &= F_i{}^k L_k{}^\ell B_\ell{}^j,
+&\qquad L_i{}^j &= B_i{}^k\widetilde{L}_k{}^\ell F_\ell{}^j.
+\end{aligned}
+$$
+
+
+Each repeated upper-lower index is summed. The upper index transforms with $B$ in the
+forward rule, while the lower index transforms with $F$; the inverse rules swap these
+matrices.
+
+
+
+## Index notation
+
+A rank-2 tensor in an $n$-dimensional space has components $T^{i}{}_{j}$, where a raised
+index is contravariant and a lowered index covariant. Under a change of basis with Jacobian
+$\Lambda$:
+
+$$
+T'^{i}{}_{j} = \Lambda^{i}{}_{k}\, \paren{\Lambda^{-1}}^{l}{}_{j}\, T^{k}{}_{l}
+$$
+
+## Einstein summation
+
+A repeated index — once up, once down — is implicitly summed:
+
+$$
+v^i w_i \defeq \sum_{i=1}^{n} v^i w_i
+$$
+
+This contraction lowers the total rank by two.
+
+## Open threads
+
+- Metric tensor $g_{ij}$ and raising/lowering indices.
+- Symmetric and antisymmetric decomposition.
+- Covariant derivative and Christoffel symbols.

@@ -50,6 +50,13 @@ export const AREAS: Area[] = [
     accent: '#4f46e5',
   },
   {
+    // The folder is `tensorAlgebra`; glob() lowercases entry IDs, so the key has no capital.
+    slug: 'tensoralgebra',
+    label: 'Tensor Algebra',
+    blurb: 'Index notation, transformation rules, metrics and curvature.',
+    accent: '#0d9488',
+  },
+  {
     slug: 'probability',
     label: 'Probability & Statistics',
     blurb: 'Distributions, stochastic processes, inference.',
