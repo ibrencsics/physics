@@ -159,6 +159,10 @@ pre {
   font-size: 1.15em;
 }
 
+.katex .msupsub .sizing.reset-size6.size3 {
+  font-size: 0.6em;
+}
+
 @media print {
   .katex-display {
     overflow: visible;

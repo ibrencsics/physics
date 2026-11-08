@@ -66,6 +66,23 @@ export const katexMacros: Record<string, string> = {
   '\\Imag': '\\operatorname{Im}',
   '\\sgn': '\\operatorname{sgn}',
   '\\defeq': '\\vcentcolon=',
+  
+  // --- Tensor algebra ------------------------------------------------------
+  '\\basisCovectorForwardTransform': '\\widetilde{\\epsilon}^{\\,#1} = B^{#1}{}_{#2} \\epsilon^{#2}',
+  '\\basisCovectorInverseTransform': '\\epsilon^{#1} = F_{#2}{}^{#1}\\widetilde{\\epsilon}^{\\,#2}',
+  '\\metricForwardTransform': '\\widetilde{g}_{#1#2} = F_{#1}{}^{#3} F_{#2}{}^{#4} g_{#3#4}',
+  '\\metricInverseTransform': 'g_{#1#2} = B_{#1}{}^{#3} B_{#2}{}^{#4} \\widetilde{g}_{#3#4}',
+  '\\bilinearFormForwardTransform': '\\widetilde{B}_{#1#2} = F_{#1}{}^{#3} F_{#2}{}^{#4} B_{#3#4}',
+  '\\bilinearFormInverseTransform': 'B_{#1#2} = B_{#1}{}^{#3} B_{#2}{}^{#4} \\widetilde{B}_{#3#4}',
+  '\\vectorForwardTransform': '\\widetilde{v}^{\\,#1} = B^{#1}{}_{#2} v^{#2}',
+  '\\vectorInverseTransform': 'v^{#1} = F^{#1}{}_{#2}\\widetilde{v}^{\\,#2}',
+  '\\basisVectorForwardTransform': '\\widetilde{\\overrightarrow{e_{#1}}} = F_{#1}{}^{#2}\\overrightarrow{e_{#2}}',
+  '\\basisVectorInverseTransform': '\\overrightarrow{e_{#1}} = B_{#1}{}^{#2}\\widetilde{\\overrightarrow{e_{#2}}}',
+  '\\covectorForwardTransform': '\\widetilde{\\alpha}_{#1} = F_{#1}{}^{#2}\\alpha_{#2}',
+  '\\covectorInverseTransform': '\\alpha_{#1} = B_{#1}{}^{#2}\\widetilde{\\alpha}_{#2}',
+  '\\linearMapForwardTransform': '\\widetilde{L}_{#1}{}^{#2} = F_{#1}{}^{#3} L_{#3}{}^{#4} B^{#2}{}_{#4}',
+  '\\linearMapInverseTransform': 'L_{#1}{}^{#2} = B_{#1}{}^{#3}\\widetilde{L}_{#3}{}^{#4} F^{#2}{}_{#4}',
+  
 };
 
 /** Options passed to `rehype-katex` at build time and to `katex.render` at runtime. */

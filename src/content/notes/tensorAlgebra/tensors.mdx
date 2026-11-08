@@ -12,18 +12,18 @@ updated: 2026-10-18
 ### Inverse the summation order
 
 
-Start with the inverse change of basis and substitute the expansion of $\widetilde{e}_j$:
+Start with the inverse change of basis and substitute the expansion of $\widetilde{\overrightarrow{e_j}}$:
 
 $$
 \begin{aligned}
-e_i
-&= \sum_{j=1}^{n} B_{ji}\,\widetilde{e}_j \\
-&= \sum_{j=1}^{n} B_{ji}\left(\sum_{k=1}^{n} F_{kj}\,e_k\right) \\
-&= \sum_{j=1}^{n}\sum_{k=1}^{n} B_{ji}F_{kj}\,e_k \\
-&= \sum_{k=1}^{n}\sum_{j=1}^{n} F_{kj}B_{ji}\,e_k \\
-&= \sum_{k=1}^{n}\left(\sum_{j=1}^{n} F_{kj}B_{ji}\right)e_k \\
-&= \sum_{k=1}^{n} \delta_{ki}\,e_k \\
-&= e_i.
+\overrightarrow{e_i}
+&= \sum_{j=1}^{n} B_{ji}\,\widetilde{\overrightarrow{e_j}} \\
+&= \sum_{j=1}^{n} B_{ji}\left(\sum_{k=1}^{n} F_{kj}\,\overrightarrow{e_k}\right) \\
+&= \sum_{j=1}^{n}\sum_{k=1}^{n} B_{ji}F_{kj}\,\overrightarrow{e_k} \\
+&= \sum_{k=1}^{n}\sum_{j=1}^{n} F_{kj}B_{ji}\,\overrightarrow{e_k} \\
+&= \sum_{k=1}^{n}\left(\sum_{j=1}^{n} F_{kj}B_{ji}\right)\overrightarrow{e_k} \\
+&= \sum_{k=1}^{n} \delta_{ki}\,\overrightarrow{e_k} \\
+&= \overrightarrow{e_i}.
 \end{aligned}
 $$
 
@@ -41,9 +41,9 @@ dual basis, and components transform as follows:
 
 $$
 \begin{aligned}
-\widetilde{e}_j &= \sum_{i=1}^{n} F_{ij}\,e_i,
+\widetilde{\overrightarrow{e_j}} &= \sum_{i=1}^{n} F_{ij}\,\overrightarrow{e_i},
 &\qquad \widetilde{\epsilon}^{\,i} &= \sum_{j=1}^{n} B_{ij}\,\epsilon^j, \\
-e_j &= \sum_{i=1}^{n} B_{ij}\,\widetilde{e}_i,
+\overrightarrow{e_j} &= \sum_{i=1}^{n} B_{ij}\,\widetilde{\overrightarrow{e_i}},
 &\qquad \epsilon^i &= \sum_{j=1}^{n} F_{ij}\,\widetilde{\epsilon}^{\,j}.
 \end{aligned}
 $$
@@ -65,41 +65,41 @@ in a specific way when the basis changes. That transformation rule is the whole 
 Let $L$ be a linear map. In the original basis, write its action as
 
 $$
-L\!\left(e_j\right)
-= \sum_{k=1}^{n} L_j{}^k\,e_k.
+L\!\left(\overrightarrow{e_j}\right)
+= \sum_{k=1}^{n} L_j{}^k\,\overrightarrow{e_k}.
 $$
 
 Use the change of basis and its inverse,
 
 $$
-\widetilde{e}_i = \sum_{j=1}^{n} F_i{}^j\,e_j,
+\widetilde{\overrightarrow{e_i}} = \sum_{j=1}^{n} F_i{}^j\,\overrightarrow{e_j},
 \qquad
-e_k = \sum_{\ell=1}^{n} B_k{}^{\ell}\,\widetilde{e}_{\ell},
+\overrightarrow{e_k} = \sum_{\ell=1}^{n} B_k{}^{\ell}\,\widetilde{\overrightarrow{e_\ell}},
 $$
 
 and define the matrix entries of $L$ in the new basis by
 
 $$
-L\!\left(\widetilde{e}_i\right)
-= \sum_{q=1}^{n} \widetilde{L}_i{}^q\,\widetilde{e}_q.
+L\!\left(\widetilde{\overrightarrow{e_i}}\right)
+= \sum_{q=1}^{n} \widetilde{L}_i{}^q\,\widetilde{\overrightarrow{e_q}}.
 $$
 
 Applying linearity, substituting both basis transformations, and collecting the coefficients
-of each $\widetilde{e}_{\ell}$ gives
+of each $\widetilde{\overrightarrow{e_\ell}}$ gives
 
 $$
 \begin{aligned}
-\sum_{q=1}^{n} \widetilde{L}_i{}^q\,\widetilde{e}_q
-&= L\!\left(\widetilde{e}_i\right) \\
-&= L\!\left(\sum_{j=1}^{n} F_i{}^j\,e_j\right) \\
-&= \sum_{j=1}^{n} F_i{}^j\,L\!\left(e_j\right) \\
-&= \sum_{j=1}^{n} F_i{}^j\sum_{k=1}^{n} L_j{}^k\,e_k \\
-&= \sum_{j=1}^{n}\sum_{k=1}^{n} F_i{}^j L_j{}^k\,e_k \\
+\sum_{q=1}^{n} \widetilde{L}_i{}^q\,\widetilde{\overrightarrow{e_q}}
+&= L\!\left(\widetilde{\overrightarrow{e_i}}\right) \\
+&= L\!\left(\sum_{j=1}^{n} F_i{}^j\,\overrightarrow{e_j}\right) \\
+&= \sum_{j=1}^{n} F_i{}^j\,L\!\left(\overrightarrow{e_j}\right) \\
+&= \sum_{j=1}^{n} F_i{}^j\sum_{k=1}^{n} L_j{}^k\,\overrightarrow{e_k} \\
+&= \sum_{j=1}^{n}\sum_{k=1}^{n} F_i{}^j L_j{}^k\,\overrightarrow{e_k} \\
 &= \sum_{j=1}^{n}\sum_{k=1}^{n} F_i{}^j L_j{}^k
-	\left(\sum_{\ell=1}^{n} B_k{}^{\ell}\,\widetilde{e}_{\ell}\right) \\
+\left(\sum_{\ell=1}^{n} B_k{}^{\ell}\,\widetilde{\overrightarrow{e_\ell}}\right) \\
 &= \sum_{\ell=1}^{n}
 	\left(\sum_{j=1}^{n}\sum_{k=1}^{n} B_k{}^{\ell} L_j{}^k F_i{}^j\right)
-	\widetilde{e}_{\ell}.
+\widetilde{\overrightarrow{e_\ell}}.
 \end{aligned}
 $$
 
@@ -119,9 +119,9 @@ Repeated indices, one upper and one lower, are summed. The basis changes and the
 therefore read
 
 $$
-\widetilde{e}_i = F_i{}^j e_j,
+\basisVectorForwardTransform{i}{j},
 \qquad
-e_i = B_i{}^j\widetilde{e}_j,
+\basisVectorInverseTransform{i}{j},
 \qquad
 B_i{}^jF_j{}^k = \delta_i{}^k,
 \qquad
@@ -133,12 +133,12 @@ linearity:
 
 $$
 \begin{aligned}
-\widetilde{L}_i{}^q\,\widetilde{e}_q
-&= L\!\left(\widetilde{e}_i\right) \\
-&= L\!\left(F_i{}^j e_j\right) \\
-&= F_i{}^j L\!\left(e_j\right) \\
-&= F_i{}^j L_j{}^k e_k \\
-&= F_i{}^j L_j{}^k B_k{}^\ell\widetilde{e}_\ell.
+\widetilde{L}_i{}^q\,\widetilde{\overrightarrow{e_q}}
+&= L\!\left(\widetilde{\overrightarrow{e_i}}\right) \\
+&= L\!\left(F_i{}^j\overrightarrow{e_j}\right) \\
+&= F_i{}^j L\!\left(\overrightarrow{e_j}\right) \\
+&= F_i{}^j L_j{}^k\overrightarrow{e_k} \\
+&= F_i{}^j L_j{}^k B_k{}^\ell\widetilde{\overrightarrow{e_\ell}}.
 \end{aligned}
 $$
 
@@ -146,7 +146,7 @@ Matching the coefficients of the independent basis vectors gives the forward tra
 rule:
 
 $$
-\widetilde{L}_i{}^\ell = F_i{}^j L_j{}^k B_k{}^\ell.
+\linearMapForwardTransform{i}{\ell}{j}{m}.
 $$
 
 To obtain the inverse rule, multiply by the inverse basis-change matrices and cancel the
@@ -164,48 +164,340 @@ $$
 Thus the inverse transformation is
 
 $$
-L_i{}^j = B_i{}^p\widetilde{L}_p{}^q F_q{}^j.
+\linearMapInverseTransform{i}{j}{p}{q}.
 $$
 
-### Tensor types so far
+## Metric tensor
 
-The transformation law of a tensor is determined by its index type. A contravariant vector
-has type $(1,0)$, a covector has type $(0,1)$, and a linear map has type $(1,1)$:
+The metric tensor records the inner products of the basis vectors. In a basis
+$\{\overrightarrow{e}_i\}$, its components are
 
-Contravariant (1,0)-Tensor
+$$
+g_{ij} = \left(\overrightarrow{e}_i \cdot \overrightarrow{e}_j\right),
+\qquad
+g_{ij}=g_{ji}.
+$$
+
+For a two-dimensional basis, the metric is the Gram matrix
+
+$$
+\begin{bmatrix}
+g_{11} & g_{12} \\
+g_{21} & g_{22}
+\end{bmatrix}
+=
+\begin{bmatrix}
+\overrightarrow{e}_1\cdot\overrightarrow{e}_1 & \overrightarrow{e}_1\cdot\overrightarrow{e}_2 \\
+\overrightarrow{e}_2\cdot\overrightarrow{e}_1 & \overrightarrow{e}_2\cdot\overrightarrow{e}_2
+\end{bmatrix}.
+$$
+
+If the basis changes by $\basisVectorForwardTransform{i}{j}$, the metric components in the new
+basis are
 
 $$
 \begin{aligned}
-\widetilde{\epsilon}^{\,i} &= B^i{}_j \epsilon^j,
-&\qquad \epsilon^i &= F^i{}_j\widetilde{\epsilon}^{\,j}, \\
-\widetilde{v}^{\,i} &= B^i{}_j v^j,
-&\qquad v^i &= F^i{}_j\widetilde{v}^{\,j}, \\
+\widetilde{g}_{ij}
+&= \left(\widetilde{\overrightarrow{e_i}}\cdot\widetilde{\overrightarrow{e_j}}\right) \\
+&= \left(F_i{}^k\overrightarrow{e_k}\right)
+	\cdot\left(F_j{}^\ell\overrightarrow{e_\ell}\right) \\
+&= F_i{}^k F_j{}^\ell
+	\left(\overrightarrow{e_k}\cdot\overrightarrow{e_\ell}\right) \\
+&= F_i{}^k F_j{}^\ell g_{k\ell}.
 \end{aligned}
 $$
 
-Covariant (0,1)-Tensor
+For $\overrightarrow{v}=v^1\overrightarrow{e}_1+v^2\overrightarrow{e}_2$, its squared norm expands as
+
 $$
 \begin{aligned}
-\widetilde{e}_i &= F_i{}^j e_j,
-&\qquad e_i &= B_i{}^j\widetilde{e}_j, \\
-\widetilde{\alpha}_i &= F_i{}^j\alpha_j,
-&\qquad \alpha_i &= B_i{}^j\widetilde{\alpha}_j, \\
+\lVert\overrightarrow{v}\rVert^2
+&= (v^1)^2\left(\overrightarrow{e}_1\cdot\overrightarrow{e}_1\right)
+ + 2v^1v^2\left(\overrightarrow{e}_1\cdot\overrightarrow{e}_2\right)
+ + (v^2)^2\left(\overrightarrow{e}_2\cdot\overrightarrow{e}_2\right) \\
+&= v^i v^j\left(\overrightarrow{e}_i\cdot\overrightarrow{e}_j\right)
+= v^i v^j g_{ij}.
 \end{aligned}
 $$
 
-(1,1)-Tensor
+More generally, for $\overrightarrow{v}=v^i\overrightarrow{e}_i$ and
+$\overrightarrow{w}=w^j\overrightarrow{e}_j$,
+
 $$
 \begin{aligned}
-\widetilde{L}_i{}^j &= F_i{}^k L_k{}^\ell B_\ell{}^j,
-&\qquad L_i{}^j &= B_i{}^k\widetilde{L}_k{}^\ell F_\ell{}^j.
+\overrightarrow{v}\cdot\overrightarrow{w}
+&= v^1w^1\left(\overrightarrow{e}_1\cdot\overrightarrow{e}_1\right)
+ + v^2w^2\left(\overrightarrow{e}_2\cdot\overrightarrow{e}_2\right) \\
+&\quad + v^1w^2\left(\overrightarrow{e}_1\cdot\overrightarrow{e}_2\right)
+ + v^2w^1\left(\overrightarrow{e}_2\cdot\overrightarrow{e}_1\right) \\
+&= v^i w^j\left(\overrightarrow{e}_i\cdot\overrightarrow{e}_j\right)
+= v^i w^j g_{ij}.
+\end{aligned}
+$$
+
+Thus the metric expresses norms and dot products using components. For nonzero vectors, the
+angle $\theta$ between them satisfies
+
+$$
+\frac{\overrightarrow{v}\cdot\overrightarrow{w}}
+{\lVert\overrightarrow{v}\rVert\,\lVert\overrightarrow{w}\rVert}
+= \cos\theta.
+$$
+
+A metric tensor is a special bilinear form, where
+- It is symmetric: $g_{ij} = g_{ji}$.
+- $g_{ii} > 0$ for all $i$. This means that every vector has a non-negative squared norm.
+
+## Tensor Products
+
+### Linear Maps are Vector-Covector Pairs
+
+In a two-dimensional vector space with basis $\{\overrightarrow{e}_1,\overrightarrow{e}_2\}$
+and dual basis $\{\epsilon^1,\epsilon^2\}$, the vector-covector pairs form a basis
+for the space of linear maps $V\to V$:
+
+$$
+\left\{
+\overrightarrow{e}_1\otimes\epsilon^1,
+\overrightarrow{e}_1\otimes\epsilon^2,
+\overrightarrow{e}_2\otimes\epsilon^1,
+\overrightarrow{e}_2\otimes\epsilon^2
+\right\}.
+$$
+
+Thus a linear map with matrix entries $a,b,c,d$ can be written as
+
+$$
+\begin{bmatrix}
+a & b \\
+c & d
+\end{bmatrix}
+= a\begin{bmatrix}1&0\\0&0\end{bmatrix}
++ b\begin{bmatrix}0&1\\0&0\end{bmatrix}
++ c\begin{bmatrix}0&0\\1&0\end{bmatrix}
++ d\begin{bmatrix}0&0\\0&1\end{bmatrix}.
+$$
+
+In vector-covector form, this is
+
+$$
+L = a\,\overrightarrow{e}_1\otimes\epsilon^1
++ b\,\overrightarrow{e}_1\otimes\epsilon^2
++ c\,\overrightarrow{e}_2\otimes\epsilon^1
++ d\,\overrightarrow{e}_2\otimes\epsilon^2
+= L^i{}_j\,\overrightarrow{e}_i\otimes\epsilon^j.
+$$
+
+Let $\overrightarrow{v}=v^k\overrightarrow{e}_k$. Each vector-covector pair acts by
+evaluating its covector on the input and scaling its vector by the result. Using
+$\epsilon^j(\overrightarrow{e}_k)=\delta^j{}_k$, we get
+
+$$
+\begin{aligned}
+L(\overrightarrow{v})
+&= L^i{}_j\,\overrightarrow{e}_i\,\epsilon^j\!\left(v^k\overrightarrow{e}_k\right) \\
+&= L^i{}_j v^k\,\overrightarrow{e}_i\,\epsilon^j(\overrightarrow{e}_k) \\
+&= L^i{}_j v^k\,\overrightarrow{e}_i\,\delta^j{}_k \\
+&= L^i{}_j v^j\,\overrightarrow{e}_i.
+\end{aligned}
+$$
+
+### Bilinear Forms are Covector-Covector Pairs
+
+In a two-dimensional vector space with basis $\{\overrightarrow{e}_1,\overrightarrow{e}_2\}$
+and dual basis $\{\epsilon^1,\epsilon^2\}$, a bilinear form
+$\mathcal{B}:V\times V\to\mathbb{R}$ is a linear combination of covector-covector pairs:
+
+$$
+\mathcal{B}
+= B_{11}\,\epsilon^1\otimes\epsilon^1
++ B_{12}\,\epsilon^1\otimes\epsilon^2
++ B_{21}\,\epsilon^2\otimes\epsilon^1
++ B_{22}\,\epsilon^2\otimes\epsilon^2
+= B_{ij}\,\epsilon^i\otimes\epsilon^j.
+$$
+
+Each pair evaluates one input vector with each covector. For
+$\overrightarrow{v}=v^k\overrightarrow{e}_k$ and
+$\overrightarrow{w}=w^\ell\overrightarrow{e}_\ell$,
+
+$$
+\begin{aligned}
+\mathcal{B}(\overrightarrow{v},\overrightarrow{w})
+&= B_{ij}\,\epsilon^i(\overrightarrow{v})\,\epsilon^j(\overrightarrow{w}) \\
+&= B_{ij}\,\epsilon^i(v^k\overrightarrow{e}_k)\,
+   \epsilon^j(w^\ell\overrightarrow{e}_\ell) \\
+&= B_{ij}v^k w^\ell\,
+   \epsilon^i(\overrightarrow{e}_k)\,\epsilon^j(\overrightarrow{e}_\ell) \\
+&= B_{ij}v^k w^\ell\,\delta^i{}_k\delta^j{}_{\ell} \\
+&= B_{ij}v^i w^j.
+\end{aligned}
+$$
+
+To find how the components change with the basis, write the old dual basis in terms of the
+new one, $\basisCovectorInverseTransform{k}{i}$. Substituting into the covector-pair
+representation gives
+
+$$
+\begin{aligned}
+\mathcal{B}
+&= B_{k\ell}\,\epsilon^k\epsilon^\ell \\
+&= B_{k\ell}F_i{}^kF_j{}^\ell\,
+	\widetilde{\epsilon}^{\,i}\widetilde{\epsilon}^{\,j} \\
+&= \widetilde{B}_{ij}\,
+	\widetilde{\epsilon}^{\,i}\widetilde{\epsilon}^{\,j}.
+\end{aligned}
+$$
+
+Matching the coefficients of the independent dual-basis pairs gives the forward rule
+
+$$
+\bilinearFormForwardTransform{i}{j}{k}{\ell}.
+$$
+
+Conversely, using $\widetilde{\epsilon}^{\,k}=B_i{}^k\epsilon^i$ in the new-basis
+representation yields
+
+$$
+\begin{aligned}
+\mathcal{B}
+&= \widetilde{B}_{k\ell}\,
+   \widetilde{\epsilon}^{\,k}\widetilde{\epsilon}^{\,\ell} \\
+&= \widetilde{B}_{k\ell}B_i{}^kB_j{}^\ell\,\epsilon^i\epsilon^j \\
+&= B_{ij}\,\epsilon^i\epsilon^j,
+\end{aligned}
+$$
+
+so the inverse rule is
+
+$$
+\bilinearFormInverseTransform{i}{j}{k}{\ell}.
+$$
+
+
+## Tensor shapes
+
+### Linear Maps: Rows of Columns
+
+$$
+\begin{bmatrix}v^1 \\ v^2\end{bmatrix}
+\otimes
+\begin{bmatrix}\alpha_1 & \alpha_2\end{bmatrix}
+= \left[\,
+\begin{bmatrix}v^1 \\ v^2\end{bmatrix}\alpha_1
+\quad
+\begin{bmatrix}v^1 \\ v^2\end{bmatrix}\alpha_2
+\,\right]
+= \left[\,
+\begin{bmatrix}v^1\alpha_1 \\ v^2\alpha_1\end{bmatrix}
+\quad
+\begin{bmatrix}v^1\alpha_2 \\ v^2\alpha_2\end{bmatrix}
+\,\right]
+= \begin{bmatrix}
+v^1\alpha_1 & v^1\alpha_2 \\
+v^2\alpha_1 & v^2\alpha_2
+\end{bmatrix}.
+$$
+
+
+### Bilinear Forms: Rows of Rows
+
+Incorrect way of thinking about bilinear forms as row-by-column multiplication.
+$$
+\mathcal{B}(\overrightarrow{v},\overrightarrow{w})
+\Rightarrow B_{ij}v^iw^j
+= \begin{bmatrix}v^1 & v^2\end{bmatrix}
+\begin{bmatrix}B_{11} & B_{12} \\ B_{21} & B_{22}\end{bmatrix}
+\begin{bmatrix}w^1 \\ w^2\end{bmatrix}.
+$$
+
+Correct way of thinking about bilinear forms as row-by-row multiplication.
+$$
+\begin{aligned}
+\mathcal{B}(\overrightarrow{v},\overrightarrow{w})
+&= \left(\begin{bmatrix}B_{11} & B_{12}\end{bmatrix}v^1
+	+\begin{bmatrix}B_{21} & B_{22}\end{bmatrix}v^2\right)
+	\begin{bmatrix}w^1 \\ w^2\end{bmatrix} \\
+&= \begin{bmatrix}
+	B_{11}v^1+B_{21}v^2 & B_{12}v^1+B_{22}v^2
+	\end{bmatrix}
+	\begin{bmatrix}w^1 \\ w^2\end{bmatrix} \\
+&= (B_{11}v^1+B_{21}v^2)w^1
+	+(B_{12}v^1+B_{22}v^2)w^2 \\
+&= B_{11}v^1w^1+B_{12}v^1w^2+B_{21}v^2w^1+B_{22}v^2w^2 \\
+&= B_{ij}v^i w^j.
 \end{aligned}
 $$
 
 
-Each repeated upper-lower index is summed. The upper index transforms with $B$ in the
-forward rule, while the lower index transforms with $F$; the inverse rules swap these
-matrices.
+## Tensor Types
 
+### Contravariant (1,0)-Tensor
+
+$$
+\begin{aligned}
+\basisCovectorForwardTransform{i}{j} &\qquad \basisCovectorInverseTransform{i}{j}, \\
+\vectorForwardTransform{i}{j} &\qquad \vectorInverseTransform{i}{j}.
+\end{aligned}
+$$
+
+### Covariant (0,1)-Tensor
+$$
+\begin{aligned}
+\basisVectorForwardTransform{i}{j} &\qquad \basisVectorInverseTransform{i}{j}, \\
+\covectorForwardTransform{i}{j} &\qquad \covectorInverseTransform{i}{j}.
+\end{aligned}
+$$
+
+### (1,1)-Tensor
+$$
+\begin{aligned}
+\linearMapForwardTransform{i}{j}{k}{\ell}
+&\qquad \linearMapInverseTransform{i}{j}{k}{\ell}.
+\end{aligned}
+$$
+
+### (0,2)-Tensor
+$$
+\begin{gathered}
+\metricForwardTransform{i}{j}{k}{\ell}, \\
+\metricInverseTransform{i}{j}{k}{\ell}.
+\end{gathered}
+$$
+
+### (m,n)-Tensor
+
+For a tensor with $m$ contravariant slots and $n$ covariant slots, each contravariant
+index transforms with $B$ and each covariant index transforms with $F$. The forward rule is
+
+$$
+\begin{aligned}
+\widetilde{T}^{i_1\cdots i_m}{}_{j_1\cdots j_n}
+&= B^{i_1}{}_{k_1}\cdots B^{i_m}{}_{k_m}
+	F_{j_1}{}^{\ell_1}\cdots F_{j_n}{}^{\ell_n}
+	T^{k_1\cdots k_m}{}_{\ell_1\cdots\ell_n}.
+\end{aligned}
+$$
+
+Applying the inverse basis changes gives
+
+$$
+\begin{aligned}
+T^{i_1\cdots i_m}{}_{j_1\cdots j_n}
+&= F^{i_1}{}_{k_1}\cdots F^{i_m}{}_{k_m}
+	B_{j_1}{}^{\ell_1}\cdots B_{j_n}{}^{\ell_n}
+	\widetilde{T}^{k_1\cdots k_m}{}_{\ell_1\cdots\ell_n}.
+\end{aligned}
+$$
+
+All repeated upper-lower index pairs are summed. If the tensor has the same number of each
+type of index, set $n=m$.
+
+## Forms
+
+- **Forms:** alternating multilinear maps $V\times\cdots\times V\to\mathbb{R}$.
+- **1-Forms (covectors):** linear maps $V\to\mathbb{R}$.
+- **2-Forms:** alternating bilinear maps $V\times V\to\mathbb{R}$.
 
 
 ## Index notation
@@ -230,6 +522,5 @@ This contraction lowers the total rank by two.
 
 ## Open threads
 
-- Metric tensor $g_{ij}$ and raising/lowering indices.
 - Symmetric and antisymmetric decomposition.
 - Covariant derivative and Christoffel symbols.
