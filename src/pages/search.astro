@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { href } from '../lib/href';
 ---
 
 <BaseLayout title="Search" description="Full-text search across all notes.">
   <main class="search-page">
-    <p class="back"><a href="/">← All notes</a></p>
+    <p class="back"><a href={href('/')}>← All notes</a></p>
     <h1>Search</h1>
     <div id="search"></div>
     <noscript><p>Search requires JavaScript. Browse by area from the home page instead.</p></noscript>
@@ -15,12 +16,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </main>
 </BaseLayout>
 
-<link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
-<script is:inline src="/pagefind/pagefind-ui.js"></script>
-<script is:inline>
+<link href={href('/pagefind/pagefind-ui.css')} rel="stylesheet" />
+<script is:inline src={href('/pagefind/pagefind-ui.js')}></script>
+<script is:inline define:vars={{ baseUrl: href('/') }}>
   window.addEventListener('DOMContentLoaded', () => {
     if (typeof PagefindUI === 'undefined') return;
-    new PagefindUI({ element: '#search', showSubResults: true, showImages: false });
+    new PagefindUI({ element: '#search', showSubResults: true, showImages: false, baseUrl });
   });
 </script>
 

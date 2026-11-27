@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 import { areaRank, getArea, type Area } from './areas';
+import { href } from './href';
 
 export type Note = CollectionEntry<'notes'>;
 
@@ -16,7 +17,7 @@ export interface AreaGroup {
   notes: Note[];
 }
 
-export const noteHref = (id: string) => `/notes/${id}/`;
+export const noteHref = (id: string) => href(`/notes/${id}/`);
 
 export const noteArea = (id: string) => (id.includes('/') ? id.split('/')[0]! : 'misc');
 

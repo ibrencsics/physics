@@ -30,7 +30,7 @@ $$
 
 ## Lagrangian
 
-Following [the Euler–Lagrange recipe](/notes/mechanics/lagrangian-mechanics/):
+Following [the Euler–Lagrange recipe](../lagrangian-mechanics/):
 
 $$
 \begin{aligned}
@@ -63,7 +63,7 @@ $$
 Both accelerations depend on **both** angular velocities, so the system is not separable
 into a sum of kinetic and potential parts of the usual $T(p) + V(q)$ form. Velocity Verlet
 therefore does not apply here, and the simulation above uses RK4 at a fixed internal step
-of $5 \times 10^{-4}\unit{s}$ — see [integrators](/notes/numerics/integrators/).
+of $5 \times 10^{-4}\unit{s}$ — see [integrators](../../numerics/integrators/).
 
 > Getting these signs right is harder than it looks. My first implementation looked
 > plausible and animated smoothly, but silently violated energy conservation — the error

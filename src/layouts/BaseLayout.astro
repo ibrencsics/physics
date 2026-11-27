@@ -2,6 +2,7 @@
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import '../styles/viz.css';
+import { href } from '../lib/href';
 
 interface Props {
   title: string;
@@ -19,7 +20,7 @@ const siteName = 'Physics & Mathematics Notes';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     {description && <meta name="description" content={description} />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
     <title>{title === siteName ? title : `${title} · ${siteName}`}</title>
   </head>
   <body>

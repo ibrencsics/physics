@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getNavTree, getTagIndex, noteHref } from '../lib/graph';
+import { href } from '../lib/href';
 
 const tree = await getNavTree();
 const tags = await getTagIndex();
@@ -47,7 +48,7 @@ const noteCount = tree.reduce((sum, group) => sum + group.notes.length, 0);
           <h2>Tags</h2>
           <p>
             {[...tags.entries()].map(([tag, tagged]) => (
-              <a href={`/tags/${tag}/`}>
+              <a href={href(`/tags/${tag}/`)}>
                 #{tag} <span>{tagged.length}</span>
               </a>
             ))}

@@ -1,5 +1,6 @@
 ---
 import { getNavTree, noteHref } from '../lib/graph';
+import { href } from '../lib/href';
 
 interface Props {
   currentId?: string;
@@ -10,8 +11,8 @@ const tree = await getNavTree();
 ---
 
 <nav class="sidebar" aria-label="Notes">
-  <a class="brand" href="/">Physics &amp; Mathematics</a>
-  <a class="search-link" href="/search/">Search…</a>
+  <a class="brand" href={href('/')}>Physics &amp; Mathematics</a>
+  <a class="search-link" href={href('/search/')}>Search…</a>
   {
     tree.map(({ area, notes }) => (
       <section class="group">

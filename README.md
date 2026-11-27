@@ -3,6 +3,8 @@
 A personal, visual knowledge base. Notes are written as MDX with LaTeX, and interactive
 figures are TypeScript React components mounted inline.
 
+**[View the live site](https://ibrencsics.github.io/physics/)**
+
 ```bash
 npm install
 npm run dev      # http://localhost:4321

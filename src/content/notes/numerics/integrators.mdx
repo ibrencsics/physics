@@ -110,6 +110,6 @@ conserve nothing, so their small per-step errors integrate into secular drift.
 1. **Long-running conservative dynamics** (orbits, molecular dynamics, lattice waves) —
    use Verlet. Energy conservation matters more than per-step accuracy.
 2. **Dissipative or driven systems** — there is nothing to conserve, so use RK4.
-3. **Non-separable systems** such as the [double pendulum](/notes/mechanics/double-pendulum/),
+3. **Non-separable systems** such as the [double pendulum](../../mechanics/double-pendulum/),
    where $a$ depends on velocity — Verlet does not apply; use RK4 with a small step.
 4. **Never explicit Euler**, except to demonstrate why not.

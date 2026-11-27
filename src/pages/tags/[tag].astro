@@ -4,6 +4,7 @@ import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getArea } from '../../lib/areas';
 import { getTagIndex, noteArea, noteHref, type Note } from '../../lib/graph';
+import { href } from '../../lib/href';
 
 export const getStaticPaths = (async () => {
   const index = await getTagIndex();
@@ -15,7 +16,7 @@ const { tag, notes } = Astro.props as { tag: string; notes: Note[] };
 
 <BaseLayout title={`#${tag}`} description={`Notes tagged #${tag}.`}>
   <main class="tag-page">
-    <p class="back"><a href="/">← All notes</a></p>
+    <p class="back"><a href={href('/')}>← All notes</a></p>
     <h1>#{tag}</h1>
     <p class="count">{notes.length} note{notes.length === 1 ? '' : 's'}</p>
     <ul>
