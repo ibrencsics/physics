@@ -374,6 +374,9 @@ $$
 \bilinearFormInverseTransform{i}{j}{k}{\ell}.
 $$
 
+### Tensors are general Vector-Covector Combinations
+
+
 
 ## Tensor shapes
 
@@ -498,6 +501,62 @@ type of index, set $n=m$.
 - **Forms:** alternating multilinear maps $V\times\cdots\times V\to\mathbb{R}$.
 - **1-Forms (covectors):** linear maps $V\to\mathbb{R}$.
 - **2-Forms:** alternating bilinear maps $V\times V\to\mathbb{R}$.
+
+### Raising and Lowering Indices
+
+A vector
+$$
+\overrightarrow{v}
+= v^j\overrightarrow{e_j}
+= \widetilde{v}^{\,j}\widetilde{\overrightarrow{e_j}}
+$$
+
+can be associated to a covector:
+
+$$
+\overrightarrow{v}\cdot\_
+= v_i\epsilon^i
+= \widetilde{v}_i\widetilde{\epsilon}^{\,i}
+$$
+
+If this covector is applied to a vector w:
+
+$$
+\begin{aligned}
+\overrightarrow{v}\cdot\overrightarrow{w}
+&= g\left(\overrightarrow{v},\overrightarrow{w}\right)
+= g_{ij}v^i w^j \\
+\overrightarrow{v}\cdot\_
+&= g\left(\overrightarrow{v},\_\right)
+= g_{ik}\epsilon^i\epsilon^k\left(v^j\overrightarrow{e_j}\right) \\
+&= g_{ik}v^j\epsilon^i\epsilon^k\left(\overrightarrow{e_j}\right) \\
+&= g_{i\cancel{k}}v^j\epsilon^i\delta^{\cancel{k}}{}_j \\
+&= g_{ij}v^j\epsilon^i
+\end{aligned}
+$$
+
+The metric tensor lowers indices, the inverse metric raises them.
+
+$$
+\begin{aligned}
+v_i &= g_{ij}v^j \\
+v^i &= g^{ij}v_j
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\widetilde{v}_i &= \widetilde{g}_{ij}\widetilde{v}^{\,j} \\
+\widetilde{v}^{\,i} &= \widetilde{g}^{ij}\widetilde{v}_j
+\end{aligned}
+$$
+
+$$
+g^{ki}g_{ij}
+= \delta^k{}_j
+= \widetilde{g}^{ki}\widetilde{g}_{ij}
+$$
+
 
 
 ## Index notation

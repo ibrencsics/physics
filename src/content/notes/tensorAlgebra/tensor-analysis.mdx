@@ -1,0 +1,25 @@
+---
+title: Tensors Analysis
+summary: Objects that transform correctly under a change of basis, and the index conventions for handling them.
+tags: [tensors, notation]
+status: seed
+order: 10
+updated: 2026-10-18
+---
+
+## Multi-variable Calculus
+
+Multi-Variable Chain Rule:
+$$
+\frac{df}{dt} = \sum_i \frac{\partial f}{\partial q^i}\frac{dq^i}{dt} = \frac{\partial f}{\partial q^i}\frac{dq^i}{dt}
+$$
+
+Total Differential Formula:
+$$
+df = \sum_i \frac{\partial f}{\partial q^i} dq^i = \frac{\partial f}{\partial q^i} dq^i
+$$
+
+Velocity Vector tanget to a Curve:
+$$
+\norm{\frac{d\overrightarrow{R}}{dt}} = \sqrt{\sum_i \sum_j \frac{dq^i}{dt}\frac{dq^j}{dt}\left(\frac{\partial \overrightarrow{R}}{\partial q^i} \cdot \frac{\partial \overrightarrow{R}}{\partial q^j}\right)} = \sqrt{\frac{dq^i}{dt}\frac{dq^j}{dt}\left(\frac{\partial \overrightarrow{R}}{\partial q^i} \cdot \frac{\partial \overrightarrow{R}}{\partial q^j}\right)}
+$$
