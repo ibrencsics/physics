@@ -46,6 +46,40 @@ export const CartesianBasisVectors = ({ x, y }) => (
   </g>
 );
 
+export const CurveArrow = ({ x1, y1, x2, y2, color }) => {
+  const angle = Math.atan2(y2 - y1, x2 - x1);
+  const backX = x2 - 0.22 * Math.cos(angle);
+  const backY = y2 - 0.22 * Math.sin(angle);
+  const dx = 0.09 * Math.sin(angle);
+  const dy = 0.09 * Math.cos(angle);
+  return (
+    <g fill={color} stroke={color}>
+      <path d={`M ${x1} ${y1} L ${x2} ${y2}`} fill="none" stroke-width="5" vector-effect="non-scaling-stroke" />
+      <path d={`M ${x2} ${y2} L ${backX + dx} ${backY - dy} L ${backX - dx} ${backY + dy} Z`} stroke="none" />
+    </g>
+  );
+};
+
+export const CurvePositionVectors = () => {
+  const curve = x => 0.1 * x ** 3 - 0.12 * x;
+  const lambda = 1.6;
+  const next = 2.35;
+  const path = Array.from({ length: 101 }, (_, i) => {
+    const x = -2.6 + i * 0.05;
+    return `${i === 0 ? 'M' : 'L'} ${x} ${curve(x)}`;
+  }).join(' ');
+
+  return (
+    <g>
+      <path d={path} fill="none" stroke="#d46918" stroke-width="5" vector-effect="non-scaling-stroke" />
+      <CurveArrow x1={-1.6} y1={curve(-1.6)} x2={-1.3} y2={curve(-1.3)} color="#d46918" />
+      <CurveArrow x1={0} y1={0} x2={lambda} y2={curve(lambda)} color="#75409a" />
+      <CurveArrow x1={0} y1={0} x2={next} y2={curve(next)} color="#d685d1" />
+      <CurveArrow x1={lambda} y1={curve(lambda)} x2={next} y2={curve(next)} color="#f4b400" />
+    </g>
+  );
+};
+
 ## Multi-variable Calculus
 
 Multi-Variable Chain Rule:
@@ -70,7 +104,7 @@ $$
   <CoordinateTriangle />
 </Cartesian>
 
-<Polar rMax={Math.hypot(1, 1.6)} title="Polar coordinates of a point">
+<Polar rMax={2} title="Polar coordinates of a point">
   <CoordinateTriangle />
 </Polar>
 </div>
@@ -184,7 +218,7 @@ B =
 = J\inv
 $$
 
-Using other notation
+Using generic notation
 
 $$
 F = J =
@@ -208,4 +242,49 @@ $$
 \pdv{\textcolor{#a04491}{\overrightarrow{R}}}{\textcolor{#176eac}{c^i}} =
 \pdv{\textcolor{#c73321}{p^j}}{\textcolor{#176eac}{c^i}}
 \pdv{\textcolor{#a04491}{\overrightarrow{R}}}{\textcolor{#c73321}{p^j}}
+$$
+
+## Derivatives are Vectors
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; align-items: center;">
+<Cartesian viewBoxWidth={740} title="Position vectors at two points on a curve and their difference">
+  <CurvePositionVectors />
+  <g slot="labels" font-family="serif" font-size="32" font-style="italic">
+    <text x="345" y="185" fill="#75409a">R<tspan fill="#171717" font-style="normal">(</tspan><tspan fill="#f4b400">λ</tspan><tspan fill="#171717" font-style="normal"> + </tspan><tspan fill="#d685d1">h</tspan><tspan fill="#171717" font-style="normal">)</tspan></text>
+    <text x="370" y="350" fill="#75409a">R<tspan fill="#171717" font-style="normal">(</tspan><tspan fill="#f4b400">λ</tspan><tspan fill="#171717" font-style="normal">)</tspan></text>
+    <text x="510" y="265" fill="#75409a">R<tspan fill="#171717" font-style="normal">(</tspan><tspan fill="#f4b400">λ</tspan><tspan fill="#171717" font-style="normal"> + </tspan><tspan fill="#d685d1">h</tspan><tspan fill="#171717" font-style="normal">) − </tspan><tspan>R</tspan><tspan fill="#171717" font-style="normal">(</tspan><tspan fill="#f4b400">λ</tspan><tspan fill="#171717" font-style="normal">)</tspan></text>
+    <path d="M 512 234 H 531 M 527 230 L 531 234 L 527 238 M 652 234 H 671 M 667 230 L 671 234 L 667 238" fill="none" stroke="#75409a" stroke-width="1.5" />
+    <path d="M 347 154 H 366 M 362 150 L 366 154 L 362 158 M 372 319 H 391 M 387 315 L 391 319 L 387 323" fill="none" stroke="#75409a" stroke-width="1.5" />
+  </g>
+</Cartesian>
+<div style="min-width: 0;">
+
+$$
+\dv{\textcolor{#75409a}{\overrightarrow{R}}}{\textcolor{#f4b400}{\lambda}}
+= \lim_{\textcolor{#d685d1}{h} \to 0}
+\frac{
+  \textcolor{#75409a}{\overrightarrow{R}}\paren{\textcolor{#f4b400}{\lambda} + \textcolor{#d685d1}{h}}
+  - \textcolor{#75409a}{\overrightarrow{R}}\paren{\textcolor{#f4b400}{\lambda}}
+}{\textcolor{#d685d1}{h}}
+$$
+
+</div>
+</div>
+
+$$
+\dv{\textcolor{#75409a}{\overrightarrow{R}}}{\textcolor{#f4b400}{\lambda}}
+= \dv{\textcolor{#009fe3}{x}}{\textcolor{#f4b400}{\lambda}}
+  \pdv{\textcolor{#75409a}{\overrightarrow{R}}}{\textcolor{#009fe3}{x}}
++ \dv{\textcolor{#009fe3}{y}}{\textcolor{#f4b400}{\lambda}}
+  \pdv{\textcolor{#75409a}{\overrightarrow{R}}}{\textcolor{#009fe3}{y}}
+= \dv{\textcolor{#ed8879}{r}}{\textcolor{#f4b400}{\lambda}}
+  \pdv{\textcolor{#75409a}{\overrightarrow{R}}}{\textcolor{#ed8879}{r}}
++ \dv{\textcolor{#ed8879}{\theta}}{\textcolor{#f4b400}{\lambda}}
+  \pdv{\textcolor{#75409a}{\overrightarrow{R}}}{\textcolor{#ed8879}{\theta}}
+\qquad
+\dv{\textcolor{#75409a}{\overrightarrow{R}}}{\textcolor{#f4b400}{\lambda}}
+= \dv{\textcolor{#009fe3}{c^i}}{\textcolor{#f4b400}{\lambda}}
+  \pdv{\textcolor{#75409a}{\overrightarrow{R}}}{\textcolor{#009fe3}{c^i}}
+= \dv{\textcolor{#ed8879}{p^i}}{\textcolor{#f4b400}{\lambda}}
+  \pdv{\textcolor{#75409a}{\overrightarrow{R}}}{\textcolor{#ed8879}{p^i}}
 $$

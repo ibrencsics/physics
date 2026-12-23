@@ -3,6 +3,7 @@ interface Props {
   width?: number;
   height?: number;
   rMax?: number;
+  thetaMax?: number;
   rLabel?: string;
   thetaLabel?: string;
   title?: string;
@@ -12,14 +13,20 @@ const {
   width = 640,
   height = 600,
   rMax = 2,
+  thetaMax = 2,
   rLabel = 'r',
   thetaLabel = 'θ',
   title = 'Polar coordinate chart',
 } = Astro.props;
 
-for (const [name, value] of Object.entries({ width, height, rMax })) {
+for (const [name, value] of Object.entries({ width, height })) {
   if (!Number.isFinite(value) || value <= 0) {
     throw new Error(`Polar: ${name} must be a positive finite number`);
+  }
+}
+for (const [name, value] of Object.entries({ rMax, thetaMax })) {
+  if (!Number.isSafeInteger(value) || value <= 0) {
+    throw new Error(`Polar: ${name} must be a positive integer`);
   }
 }
 ---
@@ -33,12 +40,13 @@ for (const [name, value] of Object.entries({ width, height, rMax })) {
   style="max-width: 100%; height: auto;"
 >
   <g fill="none" stroke="#dc625a" stroke-width="1.5" stroke-dasharray="6 5">
-    <circle cx="300" cy="300" r="100" />
-    <circle cx="300" cy="300" r="200" />
+    {Array.from({ length: rMax }, (_, i) => <circle cx="300" cy="300" r={200 * (i + 1) / rMax} />)}
   </g>
   <g stroke="#c9929b" stroke-width="1" stroke-dasharray="2 4">
-    <path d="M 80 300 H 520 M 300 80 V 520" />
-    <path d="M 144.44 144.44 L 455.56 455.56 M 144.44 455.56 L 455.56 144.44" />
+    <path d="M 80 300 H 520" />
+    {Array.from({ length: 2 * thetaMax - 1 }, (_, i) => (
+      <path d="M 80 300 H 520" transform={`rotate(${90 * (i + 1) / thetaMax} 300 300)`} />
+    ))}
   </g>
   <g fill="none" stroke="#e33d2c" stroke-width="3">
     <path d="M 300 300 H 520" />

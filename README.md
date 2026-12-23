@@ -77,11 +77,14 @@ pages that have no 3D.
 
 For a static coordinate diagram, import `Cartesian.astro` in the note and add SVG
 elements as children. The default slot uses Cartesian coordinates (positive y points up);
-`xMax` and `yMax` are the positive values at the outermost gridlines, with matching
-negative values on the opposite sides. Each half-axis has two equally spaced intervals.
+`xMax` and `yMax` set the positive coordinate limits at 200 viewBox units from the origin,
+with matching negative limits. Gridlines are drawn at whole coordinate values within those
+limits, so fractional limits need not coincide with a gridline.
 `width` and `height` set the SVG's display dimensions; the chart scales responsively.
 For unscaled text, use a `slot="labels"` group in the fixed SVG viewBox coordinates
 (`0 0 640 600`), as in [tensor-analysis.mdx](src/content/notes/tensorAlgebra/tensor-analysis.mdx).
+Set `viewBoxWidth` to a value of at least 640 to make extra room to the right for labels;
+this expands the viewBox without changing the chart's coordinate scale.
 For labels positioned in chart coordinates, put `BasisVectorLabel` components in a
 `slot="coordinate-labels"` group. They remain upright and keep their viewBox size
 when the chart scales change.
@@ -95,9 +98,12 @@ import Cartesian from '../../../components/viz/Cartesian.astro';
 ```
 
 `Polar.astro` uses the same drawing and label slots, dimensions, and viewBox.
-Its `rMax` is the radius of the outer circle; `rLabel` and `thetaLabel` customize the
-direction labels. Drawings in the default slot use Cartesian x/y coordinates, so the
-same geometry can be placed on either chart.
+Its `rMax` is both the radius of the outer circle and the number of unit-spaced circles.
+`thetaMax` sets the number of evenly spaced angular lines per quadrant, excluding
+0° and including 90°; the grid is mirrored across all quadrants. Both values are
+positive integers and default to 2. `rLabel` and `thetaLabel` customize the direction
+labels. Drawings in the default slot use Cartesian x/y coordinates, so the same geometry
+can be placed on either chart.
 
 Physics belongs in `src/lib/physics/` as pure functions, not in components. Systems expose
 a `derivative` and an `energy`, which is what makes them unit-testable.
