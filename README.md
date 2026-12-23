@@ -65,6 +65,8 @@ starting from a bare canvas:
 | `Figure` | Chrome: title, controls column, caption |
 | `Controls` + `useParams` | Declare sliders/toggles once; UI and typed values are derived |
 | `Plot2D` / `FunctionPlot` | D3-scaled SVG plots, linear or log |
+| `Cartesian` | Static Cartesian axes and dotted grid for custom SVG drawings |
+| `Polar` | Static polar grid and radial/angular directions for custom SVG drawings |
 | `useAnimationFrame` | rAF loop, delta-time clamped, auto-pauses offscreen |
 | `useCanvas2D` | Container-sized, DPR-aware canvas |
 | `Scene3D` | React Three Fiber canvas with lighting and orbit controls |
@@ -72,6 +74,30 @@ starting from a bare canvas:
 Mount with `client:visible` so the island hydrates only when scrolled into view. **3D
 components need `client:only="react"`** — this also keeps the ~900 kB Three.js bundle off
 pages that have no 3D.
+
+For a static coordinate diagram, import `Cartesian.astro` in the note and add SVG
+elements as children. The default slot uses Cartesian coordinates (positive y points up);
+`xMax` and `yMax` are the positive values at the outermost gridlines, with matching
+negative values on the opposite sides. Each half-axis has two equally spaced intervals.
+`width` and `height` set the SVG's display dimensions; the chart scales responsively.
+For unscaled text, use a `slot="labels"` group in the fixed SVG viewBox coordinates
+(`0 0 640 600`), as in [tensor-analysis.mdx](src/content/notes/tensorAlgebra/tensor-analysis.mdx).
+For labels positioned in chart coordinates, put `BasisVectorLabel` components in a
+`slot="coordinate-labels"` group. They remain upright and keep their viewBox size
+when the chart scales change.
+
+```mdx
+import Cartesian from '../../../components/viz/Cartesian.astro';
+
+<Cartesian width={500} height={500} xMax={2} yMax={2} xLabel="x" yLabel="y" title="Point P">
+  <circle cx="1" cy="1" r="0.05" fill="purple" />
+</Cartesian>
+```
+
+`Polar.astro` uses the same drawing and label slots, dimensions, and viewBox.
+Its `rMax` is the radius of the outer circle; `rLabel` and `thetaLabel` customize the
+direction labels. Drawings in the default slot use Cartesian x/y coordinates, so the
+same geometry can be placed on either chart.
 
 Physics belongs in `src/lib/physics/` as pure functions, not in components. Systems expose
 a `derivative` and an `energy`, which is what makes them unit-testable.
