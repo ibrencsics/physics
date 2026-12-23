@@ -80,6 +80,70 @@ export const CurvePositionVectors = () => {
   );
 };
 
+export const DifferentialArrow = ({ x, y, angle }) => (
+  <g transform={`translate(${x} ${y}) rotate(${angle})`} fill="#171717" stroke="#171717">
+    <path d="M 0 0 H 18" fill="none" stroke-width="3" />
+    <path d="M 14 -6 L 24 0 L 14 6 Z" stroke="none" />
+  </g>
+);
+
+export const DifferentialDiagram = ({ label, color, title, children }) => (
+  <svg width="300" height="380" viewBox="0 0 300 380" role="img" aria-label={title} style="max-width: 100%; height: auto;">
+    <rect x="1" y="1" width="298" height="298" fill="none" stroke="#ccc8cd" />
+    {children}
+    <text x="150" y="360" text-anchor="middle" fill="#171717" font-family="serif" font-size="64" font-style="italic">
+      d<tspan fill={color}>{label}</tspan>
+    </text>
+  </svg>
+);
+
+export const ScalarFieldToCovector = () => {
+  const curvature = 1 / 150;
+  const levels = [75, 150, 225, 300, 375];
+  return (
+    <svg width="920" height="460" viewBox="0 0 920 460" role="img" aria-label="The exterior derivative maps a scalar field to a covector field of oriented level sets" style="max-width: 100%; height: auto;">
+      <defs>
+        {Array.from({ length: 150 }, (_, i) => {
+          const shift = curvature * (2 * i + 1 - 150) ** 2;
+          return (
+            <linearGradient id={`scalar-field-row-${i}`} gradientUnits="userSpaceOnUse" x1={-shift} y1="0" x2={300 - shift} y2="0">
+              <stop offset="0" stop-color="#2946dc" />
+              <stop offset="0.5" stop-color="#a8d1eb" />
+              <stop offset="0.72" stop-color="#f6dbc3" />
+              <stop offset="1" stop-color="#ae3835" />
+            </linearGradient>
+          );
+        })}
+        <clipPath id="scalar-field-levels-clip"><rect width="300" height="300" /></clipPath>
+      </defs>
+      <g transform="translate(20 15)">
+        {Array.from({ length: 150 }, (_, i) => (
+          <rect x="0" y={2 * i} width="300" height={i === 149 ? 2 : 3} fill={`url(#scalar-field-row-${i})`} />
+        ))}
+      </g>
+      <path d="M 365 155 H 515 V 145 L 540 165 L 515 185 V 175 H 365 Z" fill="#a3bf98" stroke="#87aa7b" stroke-width="2" />
+      <text x="452" y="130" text-anchor="middle" fill="#171717" font-family="serif" font-size="54" font-style="italic">d</text>
+      <g transform="translate(580 15)">
+        <rect width="300" height="300" fill="none" stroke="#ccc8cd" />
+        <g clip-path="url(#scalar-field-levels-clip)" fill="none" stroke="#858287" stroke-width="3">
+          {levels.map(level => (
+            <path d={`M ${level - 150} 0 Q ${level + 150} 150 ${level - 150} 300`} />
+          ))}
+        </g>
+        {[75, 150, 225, 300].map(x => <DifferentialArrow x={x} y={150} angle={0} />)}
+      </g>
+      <g text-anchor="middle" fill="#171717" font-family="sans-serif" font-size="43">
+        <text x="170" y="370">Scalar Field</text>
+        <text x="730" y="370">Covector Field</text>
+      </g>
+      <g text-anchor="middle" font-family="serif" font-size="60" font-style="italic">
+        <text x="170" y="435" fill="#f4b400">f</text>
+        <text x="730" y="435" fill="#171717">d<tspan fill="#f4b400">f</tspan></text>
+      </g>
+    </svg>
+  );
+};
+
 ## Multi-variable Calculus
 
 Multi-Variable Chain Rule:
@@ -287,4 +351,202 @@ $$
   \pdv{\textcolor{#75409a}{\overrightarrow{R}}}{\textcolor{#009fe3}{c^i}}
 = \dv{\textcolor{#ed8879}{p^i}}{\textcolor{#f4b400}{\lambda}}
   \pdv{\textcolor{#75409a}{\overrightarrow{R}}}{\textcolor{#ed8879}{p^i}}
+$$
+
+This is a vector field of tangent vectors along the curve parameterized by lambda.
+
+## Derivative Transformation Rules (Contravariance)
+
+$$
+\begin{aligned}
+\pdv{}{x} &= \overrightarrow{e}_{x} \\
+\pdv{}{y} &= \overrightarrow{e}_{y}
+\end{aligned}
+\qquad
+\begin{aligned}
+\pdv{}{r} &= \overrightarrow{e}_{r} \\
+\pdv{}{\theta} &= \overrightarrow{e}_{\theta}
+\end{aligned}
+$$
+
+Transforming base vectors is covariant:
+$$
+\pdv{\textcolor{#a04491}{}}{\textcolor{#c73321}{p^i}} =
+\pdv{\textcolor{#176eac}{c^j}}{\textcolor{#c73321}{p^i}}
+\pdv{\textcolor{#a04491}{}}{\textcolor{#176eac}{c^j}}
+\qquad
+\pdv{\textcolor{#a04491}{}}{\textcolor{#176eac}{c^i}} =
+\pdv{\textcolor{#c73321}{p^j}}{\textcolor{#176eac}{c^i}}
+\pdv{\textcolor{#a04491}{}}{\textcolor{#c73321}{p^j}}
+$$
+
+Transforming derivatives (vector components) is contravariant:
+
+$$
+\dv{\textcolor{#75409a}{}}{\textcolor{#f4b400}{\lambda}}
+= \dv{\textcolor{#009fe3}{c^i}}{\textcolor{#f4b400}{\lambda}}
+  \pdv{\textcolor{#75409a}{}}{\textcolor{#009fe3}{c^i}}
+= \dv{\textcolor{#ed8879}{p^i}}{\textcolor{#f4b400}{\lambda}}
+  \pdv{\textcolor{#75409a}{}}{\textcolor{#ed8879}{p^i}}
+$$
+
+$$
+\begin{aligned}
+\dv{\textcolor{#ed8879}{p^i}}{\textcolor{#f4b400}{\lambda}}
+&= \pdv{\textcolor{#ed8879}{p^i}}{\textcolor{#009fe3}{c^j}}
+   \dv{\textcolor{#009fe3}{c^j}}{\textcolor{#f4b400}{\lambda}} \\[0.8em]
+\dv{\textcolor{#009fe3}{c^i}}{\textcolor{#f4b400}{\lambda}}
+&= \pdv{\textcolor{#009fe3}{c^i}}{\textcolor{#ed8879}{p^j}}
+   \dv{\textcolor{#ed8879}{p^j}}{\textcolor{#f4b400}{\lambda}}
+\end{aligned}
+$$
+
+## Differential Forms are Covectors
+
+d operator:
+* takes a scalar field and produces a covector field
+* takes a function and produces level sets (where the function has constant value)
+* takes a 0-form and produces a 1-form (covector field)
+* f -> df
+
+<ScalarFieldToCovector />
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 1rem; align-items: start;">
+<DifferentialDiagram label="x" color="#009fe3" title="dx: vertical level lines, increasing to the right">
+  <path d="M 50 1 V 299 M 150 1 V 299 M 250 1 V 299" fill="none" stroke="#858287" stroke-width="5" />
+  <DifferentialArrow x={50} y={150} angle={0} />
+  <DifferentialArrow x={150} y={150} angle={0} />
+  <DifferentialArrow x={250} y={150} angle={0} />
+</DifferentialDiagram>
+<DifferentialDiagram label="y" color="#009fe3" title="dy: horizontal level lines, increasing upward">
+  <path d="M 1 50 H 299 M 1 150 H 299 M 1 250 H 299" fill="none" stroke="#858287" stroke-width="5" />
+  <DifferentialArrow x={150} y={50} angle={-90} />
+  <DifferentialArrow x={150} y={150} angle={-90} />
+  <DifferentialArrow x={150} y={250} angle={-90} />
+</DifferentialDiagram>
+<DifferentialDiagram label="r" color="#ed8879" title="dr: circular level lines, increasing outward">
+  <g fill="none" stroke="#858287" stroke-width="4">
+    <circle cx="150" cy="150" r="50" />
+    <circle cx="150" cy="150" r="98" />
+    <circle cx="150" cy="150" r="146" />
+  </g>
+  {[45, 135, 225, 315].map(angle => (
+    <g transform={`translate(150 150) rotate(${angle})`}>
+      <DifferentialArrow x={98} y={0} angle={0} />
+    </g>
+  ))}
+</DifferentialDiagram>
+<DifferentialDiagram label="θ" color="#ed8879" title="d theta: radial level lines, increasing counterclockwise">
+  {[8, 65, 123, 180, 237, 295, 352].map(angle => (
+    <g transform={`translate(150 150) rotate(${-angle})`}>
+      <path d="M 8 0 H 146" fill="none" stroke="#858287" stroke-width="5" />
+      {angle !== 8 && <DifferentialArrow x={90} y={0} angle={-90} />}
+    </g>
+  ))}
+</DifferentialDiagram>
+</div>
+
+* df(v) is proportional to the steepness of the function in the direction of the vector v
+* df(v) is proportional to the length of the vector v
+=> df(v) tells us the rate of change of function f when moving at velocity v
+=> df(v) is the directional derivative
+
+Notation:
+
+<div class="math-full-size-subscripts">
+
+$$
+\dd\textcolor{#f4b400}{f}\paren{\textcolor{#008b58}{\overrightarrow{v}}}
+= \grad_{\displaystyle\textcolor{#008b58}{\overrightarrow{v}}}\textcolor{#f4b400}{f}
+= D_{\displaystyle\textcolor{#008b58}{\overrightarrow{v}}}\textcolor{#f4b400}{f}
+= \pdv{\textcolor{#f4b400}{f}}{\textcolor{#008b58}{\overrightarrow{v}}}
+$$
+
+</div>
+
+## Covector Field Components
+
+$$
+\dd\textcolor{#f4b400}{f}\paren{\pdv{}{\textcolor{#009fe3}{x}}}
+= \pdv{\textcolor{#f4b400}{f}}{\textcolor{#009fe3}{x}}
+\qquad
+\dd\textcolor{#f4b400}{f}\paren{\pdv{}{\textcolor{#009fe3}{y}}}
+= \pdv{\textcolor{#f4b400}{f}}{\textcolor{#009fe3}{y}}
+$$
+
+$$
+\begin{aligned}
+\dd\textcolor{#009fe3}{x}\paren{\pdv{}{\textcolor{#009fe3}{x}}}
+&= \pdv{\textcolor{#009fe3}{x}}{\textcolor{#009fe3}{x}} = 1 \\
+\dd\textcolor{#009fe3}{y}\paren{\pdv{}{\textcolor{#009fe3}{x}}}
+&= \pdv{\textcolor{#009fe3}{y}}{\textcolor{#009fe3}{x}} = 0
+\end{aligned}
+\qquad
+\begin{aligned}
+\dd\textcolor{#009fe3}{x}\paren{\pdv{}{\textcolor{#009fe3}{y}}}
+&= \pdv{\textcolor{#009fe3}{x}}{\textcolor{#009fe3}{y}} = 0 \\
+\dd\textcolor{#009fe3}{y}\paren{\pdv{}{\textcolor{#009fe3}{y}}}
+&= \pdv{\textcolor{#009fe3}{y}}{\textcolor{#009fe3}{y}} = 1
+\end{aligned}
+$$
+
+$$
+\dd\textcolor{#009fe3}{c^i}\paren{\pdv{}{\textcolor{#009fe3}{c^j}}}
+= \paren{\pdv{\textcolor{#009fe3}{c^i}}{\textcolor{#009fe3}{c^j}}}
+= \delta^i{}_j
+$$
+
+dx, dy are the dual basis for differential forms.
+
+Every differential form can be expressed as a linear combination of the dual basis elements dx and dy.
+We need to calculate the coefficients of the linear combination for a given differential form.
+
+$$
+\dd\textcolor{#f4b400}{f}\paren{\dv{}{\textcolor{#d97500}{\lambda}}}
+= \dv{\textcolor{#f4b400}{f}}{\textcolor{#d97500}{\lambda}}
+$$
+This means that a derivative is the same as a covector field acting on a vector.
+
+$$
+\begin{aligned}
+\dv{\textcolor{#f4b400}{f}}{\textcolor{#d97500}{\lambda}}
+&= \pdv{\textcolor{#f4b400}{f}}{\textcolor{#009fe3}{x}}
+   \dv{\textcolor{#009fe3}{x}}{\textcolor{#d97500}{\lambda}}
+ + \pdv{\textcolor{#f4b400}{f}}{\textcolor{#009fe3}{y}}
+   \dv{\textcolor{#009fe3}{y}}{\textcolor{#d97500}{\lambda}} \\[0.8em]
+\dd\textcolor{#f4b400}{f}\paren{\dv{}{\textcolor{#d97500}{\lambda}}}
+&= \pdv{\textcolor{#f4b400}{f}}{\textcolor{#009fe3}{x}}
+   \dd\textcolor{#009fe3}{x}\paren{\dv{}{\textcolor{#d97500}{\lambda}}}
+ + \pdv{\textcolor{#f4b400}{f}}{\textcolor{#009fe3}{y}}
+   \dd\textcolor{#009fe3}{y}\paren{\dv{}{\textcolor{#d97500}{\lambda}}} \\[0.8em]
+\dd\textcolor{#f4b400}{f}\paren{\dv{}{\textcolor{#d97500}{\lambda}}}
+&= \paren{
+     \pdv{\textcolor{#f4b400}{f}}{\textcolor{#009fe3}{x}}\dd\textcolor{#009fe3}{x}
+   + \pdv{\textcolor{#f4b400}{f}}{\textcolor{#009fe3}{y}}\dd\textcolor{#009fe3}{y}
+   }\paren{\dv{}{\textcolor{#d97500}{\lambda}}}
+\end{aligned}
+$$
+
+$$
+\dd\textcolor{#f4b400}{f}
+= \pdv{\textcolor{#f4b400}{f}}{\textcolor{#009fe3}{x}}\dd\textcolor{#009fe3}{x}
++ \pdv{\textcolor{#f4b400}{f}}{\textcolor{#009fe3}{y}}\dd\textcolor{#009fe3}{y}
+$$
+
+$$
+\dd\textcolor{#f4b400}{f}
+= \pdv{\textcolor{#f4b400}{f}}{\textcolor{#009fe3}{c^i}}\dd\textcolor{#009fe3}{c^i}
+= \pdv{\textcolor{#f4b400}{f}}{\textcolor{#ed8879}{p^i}}\dd\textcolor{#ed8879}{p^i}
+$$
+
+Basis vector:
+
+$$
+\pdv{}{\textcolor{#009fe3}{x}}, \pdv{}{\textcolor{#009fe3}{y}}
+$$
+
+Basis covector (dual basis):
+
+$$
+\dd\textcolor{#009fe3}{x}, \dd\textcolor{#009fe3}{y}
 $$
