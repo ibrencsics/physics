@@ -1,0 +1,16 @@
+---
+interface Props {
+  x: number;
+  y: number;
+  subscript: string;
+}
+
+const { x, y, subscript } = Astro.props;
+---
+
+<g transform={`translate(${x} ${y})`}>
+  <g style="transform: scale(var(--coordinate-label-scale-x), var(--coordinate-label-scale-y));">
+    <text>e<tspan font-size="18" baseline-shift="sub">{subscript}</tspan></text>
+    <path d="M 0 -25 H 25 M 20 -29 L 25 -25 L 20 -21" fill="none" stroke="currentColor" stroke-width="1.5" />
+  </g>
+</g>

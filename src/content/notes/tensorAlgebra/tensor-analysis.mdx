@@ -7,6 +7,45 @@ order: 10
 updated: 2026-10-18
 ---
 
+import Cartesian from '../../../components/viz/Cartesian.astro';
+import Polar from '../../../components/viz/Polar.astro';
+import BasisVectorLabel from '../../../components/viz/BasisVectorLabel.astro';
+
+export const CoordinateTriangle = () => (
+  <g>
+    <g stroke="#171717" fill="none">
+      <path d="M 0 0 L 1 0 L 1 1.6 Z" vector-effect="non-scaling-stroke" />
+      <path d="M 0.4 0 A 0.4 0.4 0 0 1 0.21 0.34" vector-effect="non-scaling-stroke" />
+    </g>
+    <circle cx="1" cy="1.6" r="0.07" fill="#b86ac4" stroke="#8a45a0" vector-effect="non-scaling-stroke" />
+    <g transform="scale(1 -1)" fill="#171717" font-family="serif" font-size="0.27" font-style="italic">
+      <text x="0.5" y="0.3" text-anchor="middle">x</text>
+      <text x="1.15" y="-0.71">y</text>
+      <text x="0.35" y="-0.75" text-anchor="end">r</text>
+      <text x="0.48" y="-0.1">θ</text>
+      <text x="1.16" y="-1.66" fill="#75409a" font-size="0.38">P</text>
+    </g>
+  </g>
+);
+
+export const PolarBasisVectors = ({ x, y }) => {
+  const radius = Math.hypot(x, y);
+  const angle = Math.atan2(y, x) * 180 / Math.PI;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${angle})`}>
+      <path d={`M 0 0 H 1 M 0 0 V ${radius}`} fill="none" stroke="#c73321" stroke-width="0.06" />
+      <path d={`M 1 0 L 0.8 -0.1 V 0.1 Z M 0 ${radius} l -0.1 -0.2 h 0.2 Z`} fill="#c73321" />
+    </g>
+  );
+};
+
+export const CartesianBasisVectors = ({ x, y }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <path d="M 0 0 H 1 M 0 0 V 1" fill="none" stroke="#0a3268" stroke-width="0.06" />
+    <path d="M 1 0 L 0.8 -0.1 V 0.1 Z M 0 1 L -0.1 0.8 H 0.1 Z" fill="#0a3268" />
+  </g>
+);
+
 ## Multi-variable Calculus
 
 Multi-Variable Chain Rule:
@@ -22,4 +61,151 @@ $$
 Velocity Vector tanget to a Curve:
 $$
 \norm{\frac{d\overrightarrow{R}}{dt}} = \sqrt{\sum_i \sum_j \frac{dq^i}{dt}\frac{dq^j}{dt}\left(\frac{\partial \overrightarrow{R}}{\partial q^i} \cdot \frac{\partial \overrightarrow{R}}{\partial q^j}\right)} = \sqrt{\frac{dq^i}{dt}\frac{dq^j}{dt}\left(\frac{\partial \overrightarrow{R}}{\partial q^i} \cdot \frac{\partial \overrightarrow{R}}{\partial q^j}\right)}
+$$
+
+## Cartesian / Polar Coordinates
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; align-items: start;">
+<Cartesian title="Cartesian and polar coordinates of a point">
+  <CoordinateTriangle />
+</Cartesian>
+
+<Polar rMax={Math.hypot(1, 1.6)} title="Polar coordinates of a point">
+  <CoordinateTriangle />
+</Polar>
+</div>
+
+$$
+\begin{aligned}
+x &= r \cos \theta \\
+y &= r \sin \theta
+\end{aligned}
+\qquad
+\begin{aligned}
+r &= \sqrt{x^2 + y^2} \\
+\theta &= \operatorname{atan}\left(\frac{y}{x}\right)
+\end{aligned}
+$$
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; align-items: start;">
+<Cartesian title="Cartesian basis vectors at three points">
+  <CartesianBasisVectors x={-1} y={0} />
+  <CartesianBasisVectors x={1} y={1} />
+  <CartesianBasisVectors x={1} y={-1.7} />
+  <circle cx="-1" cy="0" r="0.1" fill="#ed8732" stroke="#bd6225" stroke-width="0.015" />
+  <circle cx="1" cy="1" r="0.1" fill="#b86ac4" stroke="#8a45a0" stroke-width="0.015" />
+  <circle cx="1" cy="-1.7" r="0.1" fill="#72a945" stroke="#4e7e2c" stroke-width="0.015" />
+  <g slot="coordinate-labels" color="#0a3268" fill="currentColor" font-family="serif" font-size="27" font-style="italic">
+    <BasisVectorLabel x={0.15} y={0.14} subscript="x" />
+    <BasisVectorLabel x={-1.2} y={1.16} subscript="y" />
+    <BasisVectorLabel x={2.2} y={0.91} subscript="x" />
+    <BasisVectorLabel x={0.82} y={2.24} subscript="y" />
+    <BasisVectorLabel x={2.2} y={-1.79} subscript="x" />
+    <BasisVectorLabel x={0.82} y={-0.54} subscript="y" />
+  </g>
+</Cartesian>
+<Polar title="Polar basis vectors at three points">
+  <PolarBasisVectors x={-1} y={0} />
+  <PolarBasisVectors x={1} y={1} />
+  <PolarBasisVectors x={1} y={-1.7} />
+  <circle cx="-1" cy="0" r="0.1" fill="#ed8732" stroke="#bd6225" stroke-width="0.015" />
+  <circle cx="1" cy="1" r="0.1" fill="#b86ac4" stroke="#8a45a0" stroke-width="0.015" />
+  <circle cx="1" cy="-1.7" r="0.1" fill="#72a945" stroke="#4e7e2c" stroke-width="0.015" />
+  <g slot="coordinate-labels" color="#c73321" fill="currentColor" font-family="serif" font-size="27" font-style="italic">
+    <BasisVectorLabel x={-2.52} y={-0.1} subscript="r" />
+    <BasisVectorLabel x={-1.18} y={-1.47} subscript="θ" />
+    <BasisVectorLabel x={1.7} y={1.25} subscript="r" />
+    <BasisVectorLabel x={-0.37} y={2.24} subscript="θ" />
+    <BasisVectorLabel x={1.7} y={-2.75} subscript="r" />
+    <BasisVectorLabel x={2.7} y={-1.35} subscript="θ" />
+  </g>
+</Polar>
+</div>
+
+Partial derivatives are basis vectors
+
+$$
+\begin{aligned}
+\pdv{\overrightarrow{R}}{x} &= \overrightarrow{e}_{x} \\
+\pdv{\overrightarrow{R}}{y} &= \overrightarrow{e}_{y}
+\end{aligned}
+\qquad
+\begin{aligned}
+\pdv{\overrightarrow{R}}{r} &= \overrightarrow{e}_{r} \\
+\pdv{\overrightarrow{R}}{\theta} &= \overrightarrow{e}_{\theta}
+\end{aligned}
+$$
+
+## The Jacobian
+
+$$
+\begin{aligned}
+\pdv{\overrightarrow{R}}{r} &= \textcolor{#176eac}{\pdv{x}{r}}\pdv{\overrightarrow{R}}{x} + \textcolor{#237f52}{\pdv{y}{r}}\pdv{\overrightarrow{R}}{y} \\
+\pdv{\overrightarrow{R}}{\theta} &= \textcolor{#a04491}{\pdv{x}{\theta}}\pdv{\overrightarrow{R}}{x} + \textcolor{#b94a20}{\pdv{y}{\theta}}\pdv{\overrightarrow{R}}{y}
+\end{aligned}
+\qquad
+\begin{aligned}
+\overrightarrow{e}_{r} &= \textcolor{#176eac}{\pdv{x}{r}}\textcolor{#0a3268}{\overrightarrow{e}_{x}} + \textcolor{#237f52}{\pdv{y}{r}}\textcolor{#0a3268}{\overrightarrow{e}_{y}} \\
+\overrightarrow{e}_{\theta} &= \textcolor{#a04491}{\pdv{x}{\theta}}\textcolor{#0a3268}{\overrightarrow{e}_{x}} + \textcolor{#b94a20}{\pdv{y}{\theta}}\textcolor{#0a3268}{\overrightarrow{e}_{y}}
+\end{aligned}
+\qquad
+F =
+\begin{bmatrix}
+\textcolor{#176eac}{\pdv{x}{r}} & \textcolor{#a04491}{\pdv{x}{\theta}} \\[0.8em]
+\textcolor{#237f52}{\pdv{y}{r}} & \textcolor{#b94a20}{\pdv{y}{\theta}}
+\end{bmatrix}
+= J
+$$
+
+$$
+\begin{aligned}
+\pdv{\overrightarrow{R}}{r} &= \textcolor{#176eac}{\cos\theta}\pdv{\overrightarrow{R}}{x} + \textcolor{#237f52}{\sin\theta}\pdv{\overrightarrow{R}}{y} \\
+\pdv{\overrightarrow{R}}{\theta} &= \textcolor{#a04491}{\paren{-r\sin\theta}}\pdv{\overrightarrow{R}}{x} + \textcolor{#b94a20}{\paren{r\cos\theta}}\pdv{\overrightarrow{R}}{y}
+\end{aligned}
+\qquad
+F =
+\begin{bmatrix}
+\textcolor{#176eac}{\cos\theta} & \textcolor{#a04491}{-r\sin\theta} \\[0.8em]
+\textcolor{#237f52}{\sin\theta} & \textcolor{#b94a20}{r\cos\theta}
+\end{bmatrix}
+= \begin{bmatrix}
+\textcolor{#176eac}{x/r} & \textcolor{#a04491}{-y} \\[0.8em]
+\textcolor{#237f52}{y/r} & \textcolor{#b94a20}{x}
+\end{bmatrix}
+= J
+$$
+
+$$
+B =
+\begin{bmatrix}
+\displaystyle\frac{\textcolor{#176eac}{x}}{\textcolor{#c73321}{r}} & \displaystyle\frac{\textcolor{#176eac}{y}}{\textcolor{#c73321}{r}} \\[0.8em]
+\displaystyle-\frac{\textcolor{#176eac}{y}}{\textcolor{#c73321}{r}^2} & \displaystyle\frac{\textcolor{#176eac}{x}}{\textcolor{#c73321}{r}^2}
+\end{bmatrix}
+= J\inv
+$$
+
+Using other notation
+
+$$
+F = J =
+\begin{bmatrix}
+\displaystyle\pdv{\textcolor{#176eac}{c_1}}{\textcolor{#c73321}{p_1}} & \displaystyle\pdv{\textcolor{#176eac}{c_1}}{\textcolor{#c73321}{p_2}} \\[0.8em]
+\displaystyle\pdv{\textcolor{#176eac}{c_2}}{\textcolor{#c73321}{p_1}} & \displaystyle\pdv{\textcolor{#176eac}{c_2}}{\textcolor{#c73321}{p_2}}
+\end{bmatrix}
+\qquad
+B = J\inv =
+\begin{bmatrix}
+\displaystyle\pdv{\textcolor{#c73321}{p_1}}{\textcolor{#176eac}{c_1}} & \displaystyle\pdv{\textcolor{#c73321}{p_1}}{\textcolor{#176eac}{c_2}} \\[0.8em]
+\displaystyle\pdv{\textcolor{#c73321}{p_2}}{\textcolor{#176eac}{c_1}} & \displaystyle\pdv{\textcolor{#c73321}{p_2}}{\textcolor{#176eac}{c_2}}
+\end{bmatrix}
+$$
+
+$$
+\pdv{\textcolor{#a04491}{\overrightarrow{R}}}{\textcolor{#c73321}{p^i}} =
+\pdv{\textcolor{#176eac}{c^j}}{\textcolor{#c73321}{p^i}}
+\pdv{\textcolor{#a04491}{\overrightarrow{R}}}{\textcolor{#176eac}{c^j}}
+\qquad
+\pdv{\textcolor{#a04491}{\overrightarrow{R}}}{\textcolor{#176eac}{c^i}} =
+\pdv{\textcolor{#c73321}{p^j}}{\textcolor{#176eac}{c^i}}
+\pdv{\textcolor{#a04491}{\overrightarrow{R}}}{\textcolor{#c73321}{p^j}}
 $$

@@ -1,0 +1,65 @@
+---
+interface Props {
+  width?: number;
+  height?: number;
+  rMax?: number;
+  rLabel?: string;
+  thetaLabel?: string;
+  title?: string;
+}
+
+const {
+  width = 640,
+  height = 600,
+  rMax = 2,
+  rLabel = 'r',
+  thetaLabel = 'θ',
+  title = 'Polar coordinate chart',
+} = Astro.props;
+
+for (const [name, value] of Object.entries({ width, height, rMax })) {
+  if (!Number.isFinite(value) || value <= 0) {
+    throw new Error(`Polar: ${name} must be a positive finite number`);
+  }
+}
+---
+
+<svg
+  width={width}
+  height={height}
+  viewBox="0 0 640 600"
+  role="img"
+  aria-label={title}
+  style="max-width: 100%; height: auto;"
+>
+  <g fill="none" stroke="#dc625a" stroke-width="1.5" stroke-dasharray="6 5">
+    <circle cx="300" cy="300" r="100" />
+    <circle cx="300" cy="300" r="200" />
+  </g>
+  <g stroke="#c9929b" stroke-width="1" stroke-dasharray="2 4">
+    <path d="M 80 300 H 520 M 300 80 V 520" />
+    <path d="M 144.44 144.44 L 455.56 455.56 M 144.44 455.56 L 455.56 144.44" />
+  </g>
+  <g fill="none" stroke="#e33d2c" stroke-width="3">
+    <path d="M 300 300 H 520" />
+    <path d="M 560 250 A 265 265 0 0 0 480 105" />
+  </g>
+  <g fill="#e33d2c">
+    <path d="M 520 300 L 508 294 V 306 Z" />
+    <path d="M 480 105 L 496 109 L 486 121 Z" />
+  </g>
+  <g transform={`translate(300 300) scale(${200 / rMax} ${-200 / rMax})`}>
+    <slot />
+  </g>
+  <g fill="#e33d2c" font-family="serif" font-size="32" font-style="italic">
+    <text x="535" y="338">{rLabel}</text>
+    <text x="550" y="160">{thetaLabel}</text>
+  </g>
+  <slot name="labels" />
+  <g
+    transform={`translate(300 300) scale(${200 / rMax} ${-200 / rMax})`}
+    style={`--coordinate-label-scale-x: ${rMax / 200}; --coordinate-label-scale-y: ${-rMax / 200};`}
+  >
+    <slot name="coordinate-labels" />
+  </g>
+</svg>
